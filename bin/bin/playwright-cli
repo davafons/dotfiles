@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Drive Brave Beta through the Playwright Extension: one background tab group
+# Drive Brave through the Playwright Extension: one background tab group
 # per agent activity, never a new browser. Token and Brave path live in
 # ~/.config/playwright-cli/env.
 set -euo pipefail
@@ -33,7 +33,9 @@ if [[ -z "${PLAYWRIGHT_MCP_EXTENSION_TOKEN:-}" ]]; then
   echo "playwright-cli: missing PLAYWRIGHT_MCP_EXTENSION_TOKEN; copy it from the Playwright Extension status page into ${ENV_FILE}" >&2
   exit 1
 fi
-brave_executable="${PLAYWRIGHT_MCP_EXECUTABLE_PATH:-/Applications/Brave Browser Beta.app/Contents/MacOS/Brave Browser Beta}"
+brave_executable="${PLAYWRIGHT_MCP_EXECUTABLE_PATH:-/Applications/Brave Browser.app/Contents/MacOS/Brave Browser}"
+# For local previews, opt in with PLAYWRIGHT_MCP_ALLOW_UNRESTRICTED_FILE_ACCESS=1
+# and enable "Allow access to file URLs" on the Brave extension.
 export PLAYWRIGHT_MCP_EXECUTABLE_PATH="$brave_executable" PLAYWRIGHT_MCP_BACKGROUND=1
 
 if [[ -n "${PLAYWRIGHT_CLI_SESSION:-}" ]]; then

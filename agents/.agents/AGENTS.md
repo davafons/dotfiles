@@ -9,6 +9,27 @@ Use Git only in repositories without `.jj/`.
 Never add AI co-author trailers such as `Co-authored-by: Claude` to commit messages.
 Never add AI attribution such as "Generated with Claude" to commit messages or pull request descriptions.
 
+## Land work on local main and clean up
+
+1. Start from local `main` in a temporary jj workspace or Git worktree. A small
+   solo fix can use the current checkout if it can do so without mixing with
+   unrelated work. Create a temporary bookmark or branch only when needed.
+2. Run the narrowest checks that prove the change. For a small fix, inspect the
+   diff and run a targeted check if needed. Start a preview only if the check
+   needs one.
+3. Rebase only the task's changes onto the current local `main`. Check the
+   resulting diff and resolve any conflicts. Advance local `main` to include
+   the finished changes without pulling in unrelated work. Verify that `main`
+   contains the intended changes. Do not push or deploy without explicit approval.
+4. Once the change is on `main`, stop any task preview. Unregister the temporary
+   workspace with `jj workspace forget <name>` from a different workspace and
+   remove its directory. In Git, use `git worktree remove <path>`. Check for
+   unlanded work and files that need to be kept before removing anything.
+5. Delete task-only bookmarks or branches that no longer hold unlanded changes.
+   Remove empty, unused workspaces or worktrees owned by the task even if there
+   was nothing to land. Verify that the registrations, directories, and temporary
+   bookmarks or branches are gone. Leave other sessions' work alone.
+
 ## Work with jj changes
 
 - Run `jj --version` and use `jj help <command>` to check syntax when uncertain.
@@ -78,9 +99,10 @@ Never add AI attribution such as "Generated with Claude" to commit messages or p
 ## Isolate work and recover mistakes
 
 - When running concurrent agents, give each writer a separate workspace with
-  `jj workspace add --name <name> -r <base> <path>`. Workspaces share history
-  and bookmarks, so use distinct changes and bookmark names as well.
-  Use `--colocate` only when that workspace needs a Git worktree.
+  `jj workspace add --no-colocate --name <name> -r <base> <path>`. Workspaces share history
+  and bookmarks. Give each writer a distinct change and, if needed, a distinct
+  bookmark name.
+  Replace `--no-colocate` with `--colocate` only when that workspace needs a Git worktree.
   Run `jj workspace update-stale` in a workspace reported as stale.
 - For checks across a stack, use
   `jj run -r '<owned-revset>' --ignore-changes -- <check-command>`.

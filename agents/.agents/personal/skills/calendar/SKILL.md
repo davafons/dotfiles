@@ -43,12 +43,12 @@ If gcalcli fails with an auth error, the login was revoked: tell David it needs 
 - Always use `Asia/Tokyo` and JST wall times.
 - Resolve the intended calendar before a write; never rely on the default calendar.
 - Check the Japanese holidays calendar when planning around likely days off; never copy its events.
-- Meetings with friends, appointments, travel, workouts, meals, chores, and simple reminders are calendar-native and do not need Fizzy cards by default.
+- Meetings with friends, appointments, travel, workouts, meals, chores, and simple reminders are calendar-native and do not need a task by default.
 - For actionable personal events (task-linked work, errands, chores, workout sessions), default to reminders 10 minutes and 1 minute before (`--reminder 10m --reminder 1m`) unless David asks otherwise.
 - For `Social`, use 1 day and 1 hour before timed events, and 1 day before for all-day events.
 - There is no habit tracker any more (HEY Habits is gone). Workouts are planned as `Training` events; an event does not prove the session happened. Ask David before inventing a completion record.
-- When substantive work names both work and a time, create or locate the Fizzy task through `tasks`, then create the time block. Put the Fizzy card link in the event description, and the event link (`--details url`) with a concise `Planned:` line in the task description. The task remains the completion record.
-- When rescheduling a task-linked event, keep `Planned:` current; add a short `Previously planned:` note only when the change is meaningful.
+- When substantive work names both work and a time, use `tasks` to find or create the record in the right system, then create the time block. Set `⏳` for vault tasks. Include a vault note name or link only on a confirmed private event. The task remains the completion record.
+- When rescheduling a task-linked event, update the scheduled date in the task system if it supports one.
 - Check for an existing matching event before creating one, and verify every write by reading it back. If another agent changed the same event, refresh and reconcile once instead of blindly retrying.
 
 For ordinary task capture or completion use `tasks`. Mail belongs to `mail`.

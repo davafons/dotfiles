@@ -1,0 +1,8 @@
+Use your image generation tool to EDIT the attached image into a moonlit night version for a website's dark theme, keeping the exact same composition, framing, every shape and edge in the same place (hills, houses, trees, fields, water, torii, foreground grass) and the same oil-painting impasto style and canvas texture. Then copy the generated PNG to OUTPUT_PATH (create the folder if needed). Do not write code or other files. Reply with the output path only.
+
+Changes:
+- The sky in the top part becomes a flat, very dark greyish navy (#121a22) with soft visible brush strokes, calm and low in contrast; it will fade into a near-black page.
+- The hills and fields become dark blue-green with only faint cool moonlight on the edges; the water reflects a little cold moonlight in a few horizontal palette-knife strokes.
+- The houses are dim, with two or three tiny warm lit windows (Ivory Buff #EBD3A2 and a hint of Burnt Sienna #AE5224); the torii is a dark muted Burnt Sienna.
+- The foreground at the bottom is very dark, almost black olive, calm and low in detail.
+Low contrast overall. No moon disc, no stars, no glow effects, no neon, no glossy lighting. No people, no text, no border.

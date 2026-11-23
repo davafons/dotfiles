@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/: screen viewer</title>
+<style>
+  :root { --ink: #1d2033; --muted: #5b6075; --fill: #e9ebf2; --page: #f5f6f9; --pick: #2f2d7a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--page); }
+  header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 12px 20px; background: #fff; box-shadow: 0 1px 0 rgba(29,32,51,.06), 0 6px 20px -12px rgba(29,32,51,.18); }
+  header a.home { display: flex; align-items: center; gap: 8px; font-weight: 650; color: var(--ink); text-decoration: none; }
+  header a.home img { width: 26px; height: 26px; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav a { padding: 6px 12px; border-radius: 999px; color: var(--ink); text-decoration: none; cursor: pointer; transition: background .15s; }
+  nav a:hover { background: var(--fill); }
+  nav a[aria-current="page"] { background: var(--pick); color: #fff; }
+  nav a:focus-visible, header a:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+  .sep { width: 1px; align-self: stretch; background: var(--fill); }
+  .open { margin-left: auto; font-size: 13px; color: var(--muted); }
+  .open a { color: var(--pick); cursor: pointer; }
+  main { display: flex; gap: 32px; align-items: flex-start; padding: 24px 20px 48px; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .desk { flex: 1 1 auto; min-width: 0; }
+  .desk .clip { position: relative; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 20px 50px -24px rgba(29,32,51,.35); }
+  .desk iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; }
+  .phone { flex: 0 0 auto; position: sticky; top: 84px; }
+  .phone .shell { width: 414px; padding: 12px; border-radius: 52px; background: #1d2033; box-shadow: 0 30px 60px -30px rgba(29,32,51,.6); }
+  .phone iframe { display: block; width: 390px; height: 844px; border: 0; border-radius: 40px; background: #fff; }
+  @media (max-width: 1100px) { main { flex-direction: column; } .phone { position: static; align-self: center; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="index.html">/*TITLE*/</a>
+  <nav id="dirs" aria-label="Direction"></nav>
+  <span class="sep" aria-hidden="true"></span>
+  <nav id="screens" aria-label="Screen"></nav>
+  <span class="open">Open full size: <a id="full" href="#">this screen</a></span>
+</header>
+<main>
+  <figure class="desk">
+    <figcaption>Desktop, 1440 px wide (scaled to fit). Scroll inside it.</figcaption>
+    <div class="clip" id="clip"><iframe id="desk" title="Desktop rendering"></iframe></div>
+  </figure>
+  <figure class="phone">
+    <figcaption>Phone, 390 px</figcaption>
+    <div class="shell"><iframe id="mob" title="Phone rendering"></iframe></div>
+  </figure>
+</main>
+<script>
+  const DIRS = /*DIRNAMES*/;
+  const SCREENS = /*SCREENS*/;
+  const desk = document.getElementById('desk'), clip = document.getElementById('clip'), mob = document.getElementById('mob');
+  const link = (label, href, cur) => `<a href="${href}"${cur ? ' aria-current="page"' : ''}>${label}</a>`;
+  function route() {
+    const [hd, hs] = location.hash.slice(1).split('-');
+    const d = DIRS[hd] ? hd : /*DEFAULT*/;
+    const s = SCREENS[hs] ? hs : Object.keys(SCREENS)[0];
+    const src = `${d}/${s}.html`;
+    document.title = `${DIRS[d]}: ${SCREENS[s]}`;
+    document.getElementById('dirs').innerHTML = Object.entries(DIRS).map(([k, v]) => link(v, `#${k}-${s}`, k === d)).join('');
+    document.getElementById('screens').innerHTML = Object.entries(SCREENS).map(([k, v]) => link(v, `#${d}-${k}`, k === s)).join('');
+    document.getElementById('full').href = src;
+    if (!desk.src.endsWith(src)) { desk.src = src; mob.src = src; }
+  }
+  addEventListener('hashchange', route); route();
+  function fit() {
+    const w = clip.parentElement.clientWidth, k = Math.min(1, w / 1440);
+    desk.style.transform = `scale(${k})`;
+    const h = Math.max(560, Math.min(innerHeight - 140, 1200));
+    desk.style.height = (h / k) + 'px';
+    clip.style.height = h + 'px';
+  }
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

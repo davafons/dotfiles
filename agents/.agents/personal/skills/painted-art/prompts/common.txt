@@ -1,0 +1,15 @@
+Use your image generation tool to create ONE image, landscape, at the largest wide size available (1536x1024 or wider). Then copy the generated PNG file to OUTPUT_PATH (create the folder if needed). Do not write any code or other files. Reply with the output path only.
+
+What it is for: the background art of the hero section of a calm, friendly Japanese dictionary website. Heading text and a wide white search box will sit on top of the upper-centre area, so the composition must leave room for them.
+
+Composition (very important):
+- Top 40% of the image: open, quiet, nearly empty sky with very low contrast, one flat light tone. No sun disc, no birds in the centre, no text.
+- Middle band: the scenery, kept low and mostly towards the left and right thirds, so the centre stays calm.
+- Bottom 22% of the image: a continuous bank of stylised clouds running edge to edge across the full width. The clouds are one flat, solid, pale colour (CLOUD_COLOUR) with no shading inside, and they fill the image completely down to the bottom edge, so the bottom strip of the picture is that single solid colour. The top edge of this cloud bank is a lively, rhythmic silhouette (rounded lobes / bands of different heights) that overlaps the scenery. This cloud bank works as the divider into the next section of the page.
+- No people, no text, no signature, no seal, no border, no frame, no watermark.
+
+Palette: limited to these colours from Sanzo Wada's Dictionary of Color Combinations (combinations 333 and 343) plus off-white: Vandar Poel's Blue #064F6E, Blue #006EB8, Ivory Buff #EBD3A2, Burnt Sienna #AE5224, Cobalt Green #96D1AA, Deep Grayish Olive #635A3A, and a tiny touch of Lemon Yellow #F8ED43 at most. No other hues, no neon, no saturated purple or pink.
+
+It must look like a real hand-made artwork, not like an AI render: no glossy lighting, no lens effects, no 3D render look, no hyperdetail mush, no airbrushed smooth gradients, honest texture of the medium, deliberate simplified shapes.
+
+STYLE:

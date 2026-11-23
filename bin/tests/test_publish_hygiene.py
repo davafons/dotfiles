@@ -70,8 +70,7 @@ class PublishHygiene(unittest.TestCase):
             self.assertFalse((Path(home) / ".ruby-lsp").exists())
 
     @unittest.skipUnless(shutil.which("stow"), "GNU Stow is required")
-    def test_yuke_stow_plan_links_only_the_profile(self):
-        self.assertFalse((ROOT / "yuke").exists())
+    def test_yuke_rust_stow_plan_links_only_the_profile(self):
         with tempfile.TemporaryDirectory(prefix="dotfiles-stow-tests-") as home:
             result = subprocess.run(
                 ["stow", "--no-folding", "-n", "-v", "-d", str(ROOT), "-t", home, "yuke-rust"],
@@ -86,6 +85,20 @@ class PublishHygiene(unittest.TestCase):
             self.assertNotIn("__pycache__", output)
             for document in (ROOT / "yuke-rust").glob("*.md"):
                 self.assertNotIn(f"LINK: {document.name} =>", output)
+            self.assertEqual(list(Path(home).iterdir()), [])
+
+    @unittest.skipUnless(shutil.which("stow"), "GNU Stow is required")
+    def test_yuke_stow_plan_links_only_the_profile(self):
+        with tempfile.TemporaryDirectory(prefix="dotfiles-stow-tests-") as home:
+            result = subprocess.run(
+                ["stow", "--no-folding", "-n", "-v", "-d", str(ROOT), "-t", home, "yuke"],
+                capture_output=True, text=True, check=True,
+            )
+            output = result.stdout + result.stderr
+            for name in ("config.json", "providers.json", "plugins.lock", "SYSTEM.md"):
+                self.assertIn(f"LINK: .config/yuke/{name} =>", output)
+            for name in ("README.md", ".config/yuke/auth.json", ".config/yuke/tsconfig.json"):
+                self.assertNotIn(f"LINK: {name} =>", output)
             self.assertEqual(list(Path(home).iterdir()), [])
 
 

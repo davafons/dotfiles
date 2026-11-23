@@ -3,32 +3,20 @@
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/btw",
-      "ref": "a6106bea1fccfa4844b63aa3c18d167373ea10c3",
-      "commit": "a6106bea1fccfa4844b63aa3c18d167373ea10c3"
-    },
-    {
-      "git": "https://github.com/lostcoords/yuke-plugins",
-      "folder": "plugins/dashboard",
-      "ref": "davafons/dashboard",
-      "commit": "a38f3fef03ae1c6ead41fba41b1ad0f2febb0bee"
+      "ref": "5e456c3b623e65720909d9bd3534a88096ed8800",
+      "commit": "5e456c3b623e65720909d9bd3534a88096ed8800"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/mailbox",
-      "ref": "a6106bea1fccfa4844b63aa3c18d167373ea10c3",
-      "commit": "a6106bea1fccfa4844b63aa3c18d167373ea10c3"
+      "ref": "5e456c3b623e65720909d9bd3534a88096ed8800",
+      "commit": "5e456c3b623e65720909d9bd3534a88096ed8800"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
-      "folder": "plugins/questions",
-      "ref": "davafons/questions",
-      "commit": "3c5a635f93ba792d8055cd5dc3e461f42a75ad1a"
-    },
-    {
-      "git": "https://github.com/lostcoords/yuke-plugins",
-      "folder": "plugins/shell",
-      "ref": "davafons/shell",
-      "commit": "02558d16d4bc8365bf24922d9386ae9112bb36ba"
+      "folder": "plugins/rex",
+      "ref": "davafons/rex",
+      "commit": "49d10c41840d43e9f4a079ea79c9f5dce7c1703b"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
@@ -38,27 +26,15 @@
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
-      "folder": "plugins/speed",
-      "ref": "davafons/speed",
-      "commit": "ac44529b4a812fbef45383b3fed09dce888bc8c1"
-    },
-    {
-      "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/subagents",
-      "ref": "a6106bea1fccfa4844b63aa3c18d167373ea10c3",
-      "commit": "a6106bea1fccfa4844b63aa3c18d167373ea10c3"
+      "ref": "5e456c3b623e65720909d9bd3534a88096ed8800",
+      "commit": "5e456c3b623e65720909d9bd3534a88096ed8800"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/titles",
-      "ref": "a6106bea1fccfa4844b63aa3c18d167373ea10c3",
-      "commit": "a6106bea1fccfa4844b63aa3c18d167373ea10c3"
-    },
-    {
-      "git": "https://github.com/lostcoords/yuke-plugins",
-      "folder": "plugins/usage",
-      "ref": "davafons/usage-dashboard",
-      "commit": "c795a9bbfd229d9e07d39ec131fde51ee001b385"
+      "ref": "5e456c3b623e65720909d9bd3534a88096ed8800",
+      "commit": "5e456c3b623e65720909d9bd3534a88096ed8800"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",

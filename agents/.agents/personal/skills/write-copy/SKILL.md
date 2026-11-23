@@ -11,7 +11,7 @@ David reads every line of public copy and flags whatever sounds machine-written.
 
 Say which one you're in.
 - **Write:** draft new copy with the rules as constraints.
-- **Edit:** change only the sentences that fail a rule and copy the rest exactly, so a second pass changes nothing. With no findings, return the text unchanged. Then run `slop_check.py --compare OLD NEW`: nothing lost, no new hits.
+- **Edit:** change only the sentences that fail a rule and copy the rest exactly, so a second pass changes nothing. With no findings, return the text unchanged. Run the normal scan on the edited file for count and cluster rules. Then run `slop_check.py --compare OLD NEW` to check for lost terms and new hits.
 - **Review:** quote each problem line and name the fix. Edit nothing.
 
 ## 1. Load the rules

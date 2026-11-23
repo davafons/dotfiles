@@ -1,0 +1,17 @@
+Use your image generation tool to create ONE new image, wide landscape, at the widest size available (1536x1024). The attached image is a STYLE reference only: paint a NEW scene by the same painter, in exactly the same oil-painting style (plein-air study, palette-knife impasto, visible canvas weave, broad simplified chunky strokes, muted chalky matte colour, the same limited palette). Then copy the generated PNG file to OUTPUT_PATH (create the folder if needed). Do not write any code or other files. Reply with the output path only.
+
+What it is for: the background art of the FOOTER of a calm, friendly Japanese dictionary website. It is the bookend of the reference painting (which sits at the top of the page): there we are up on the hills above a sea of clouds; here we are down in the valley below, late afternoon, golden hour.
+
+Composition, top to bottom (very important):
+- Top 30%: open, quiet, very pale hazy sky, nearly white warm grey, extremely low contrast, no sun disc, no birds, no clouds with strong shapes. This part will fade into the page background and footer links will sit on it.
+- 30% to 50%: distant blue hills and soft haze, layered, getting paler with distance.
+- 50% to 90%: the scenery (see SCENE), with the focal point slightly off-centre.
+- Bottom 10%: darker foreground (grass, shrubs, the shadowed edge of a field) in deep olive and Vandar Poel's Blue, fairly calm and low in detail, so small white text can sit on it.
+- Low warm sunlight from the right, long soft shadows, but keep the light subtle and painterly, not dramatic.
+
+SCENE:
+SCENE_TEXT
+
+Palette: limited to Sanzo Wada's combinations 333 and 343 plus off-white: Vandar Poel's Blue #064F6E, Blue #006EB8, Ivory Buff #EBD3A2, Burnt Sienna #AE5224, Cobalt Green #96D1AA, Deep Grayish Olive #635A3A, and a tiny touch of Lemon Yellow #F8ED43 at most. No neon, no saturated purple or pink.
+
+It must look like a real hand-made artwork, not like an AI render: no glossy lighting, no lens flare, no god rays, no 3D render look, no hyperdetail mush, no airbrushed smooth gradients. No people, no text, no signature, no seal, no border, no frame, no watermark.

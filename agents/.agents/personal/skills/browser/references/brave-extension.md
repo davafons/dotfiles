@@ -1,6 +1,6 @@
 # Local Brave extension backend
 
-Drive David's Brave Beta through `~/bin/playwright-cli`, never the global
+Drive David's Brave through `~/bin/playwright-cli`, never the global
 `playwright-cli` binary. Each activity is its own background tab group in his
 profile:
 

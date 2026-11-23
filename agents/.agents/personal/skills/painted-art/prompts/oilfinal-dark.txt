@@ -1,0 +1,8 @@
+Use your image generation tool to EDIT the attached image into a moonlit night version for a website's dark theme, keeping the exact same composition, the same cloud shapes and lobes (including the painted undersides), the same hills, terraces, temple and pines, and the same oil-painting impasto style and canvas texture. Then copy the generated PNG to OUTPUT_PATH (create the folder if needed). Do not write code or other files. Reply with the output path only.
+
+Changes:
+- The sky becomes a flat, very dark greyish navy (#121a22) with soft visible brush strokes, calm and low in contrast so white heading text can sit on it.
+- The hills and terraced fields become dark blue-green with only faint cool moonlight on edges; the temple roof is dim with one tiny warm lit window.
+- The cumulus clouds keep their thick paint ridges but are lit by cold moonlight: dim blue-grey bodies, pale Ivory Buff (#EBD3A2) highlights only on the very tops, and the hanging undersides darker, deep slate blue with soft shadowed bellies.
+- Everything that is chroma-key green #00B140 in the attached image must stay exactly that same perfectly flat uniform green: no texture, no strokes, no darkening, no gradient, no shadow on it. No green tint or spill on the clouds.
+No glow effects, no stars, no neon, no glossy lighting.

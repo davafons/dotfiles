@@ -1,0 +1,59 @@
+/* Home hero art: the oil cloud bank hangs past the hero's lower edge over the next section.
+   Markup is final/hero-art.html (two <picture>s, one per theme, each art-directed: the
+   1200x1600 phone crop under 640px, the 2400 wide painting above).
+
+   Keep the existing spacer (.landscape-banner-frame, h-52 sm:h-[26rem]) as an empty div of that
+   height: it sets how much painting shows below the example chips. Drop the old <img>.
+
+   Z-order: z-index -1 places the layer in the nearest stacking context, which must be <body>
+   (it has `isolate` and paints the page background). It then sits above the body background and
+   below every in-flow box, including the next section's heading. That only holds if:
+     - the hero section is NOT a stacking context: no isolation, z-index, transform, filter,
+       opacity < 1 or will-change on it, and no overflow: hidden (that would clip the hang);
+     - no in-flow ancestor between <body> and the hero paints a background.
+
+   Hang: --hero-art-hang equals the next section's top padding (pt-12 = 3rem, sm:pt-20 = 5rem),
+   so the deepest lobes stop just above the "Study the words you look up" heading. Raise both
+   together to hang lower. The page shows through the transparent gaps between the lobes, so
+   there is no edge to hide and no gap at any width. */
+.hero-art {
+  --hero-art-hang: 3rem;
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--hero-art-hang)) 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-art picture {
+  display: contents;
+}
+.hero-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-art img {
+  object-fit: cover;
+  /* Phone: the 3:4 crop matches the phone hero (390 x 518 with the hang) and is already composed
+     around the temple, which lands just under the example chips. */
+  object-position: 50% 100%;
+}
+@media (min-width: 640px) {
+  /* The wide painting's sky top fades into the page behind the header. Kept short, so the
+     temple beside the search box stays fully painted. The phone crop has its fade baked in. */
+  .hero-art {
+    --hero-art-hang: 5rem;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
+  }
+  /* Tablet to small desktop crop the wide painting's sides: keep the temple (about 89% x in the painting) in. */
+  .hero-art img { object-position: 90% 100%; }
+}
+
+/* Theme: an explicit choice, and system-following when the OS is dark. */
+.hero-art .hero-art__dark { display: none; }
+[data-theme="dark"] .hero-art .hero-art__light { display: none; }
+[data-theme="dark"] .hero-art .hero-art__dark { display: contents; }
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .hero-art .hero-art__light { display: none; }
+  [data-theme="system"] .hero-art .hero-art__dark { display: contents; }
+}

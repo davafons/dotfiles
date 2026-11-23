@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Launch PostHog's official MCP (https://mcp.posthog.com) for LOST COORDS' PostHog (US cloud),
+# read-only: the personal API key carries only :read scopes, and readonly=true drops every
+# create/update/delete tool from the list besides. Sessions start in Shirabe (project 563672);
+# switch-project reaches Wariwari, Parcela and Sagyocafe in the same organization.
+# The key stays in the macOS Keychain, not in mcporter.json.
+set -euo pipefail
+
+keychain_service="com.davafons.codex.mcp-posthog"
+token="$(security find-generic-password -a "${USER}" -s "$keychain_service" -w 2>/dev/null)" || {
+  echo "posthog-mcp: missing Keychain item '$keychain_service'" >&2
+  exit 1
+}
+
+# mcp-remote expands ${POSTHOG_AUTH_HEADER} itself, so the key never sits in this process's argv.
+export POSTHOG_AUTH_HEADER="Bearer ${token}"
+unset token
+# shellcheck disable=SC2016
+exec npx --yes mcp-remote@0.17.4 \
+  'https://mcp.posthog.com/mcp?readonly=true&mode=tools&project_id=563672' \
+  --header 'Authorization:${POSTHOG_AUTH_HEADER}' \
+  "$@"

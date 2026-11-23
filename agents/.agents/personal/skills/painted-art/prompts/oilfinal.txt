@@ -1,0 +1,10 @@
+Use your image generation tool to create ONE new image, landscape, 1536x1024. The attached image is the reference: repaint the SAME oil painting (same palette, same plein-air palette-knife impasto style, same canvas texture, same terraced hills, small temple roof and pines on the right, same calm pale greyish-blue sky in the top part), but with a new arrangement of the cloud bank at the bottom. Then copy the generated PNG to OUTPUT_PATH (create the folder if needed). Do not write code or other files. Reply with the output path only.
+
+Composition, top to bottom:
+- Top 40%: the calm flat pale greyish-blue sky, nearly empty, low contrast (heading text and a search box sit there).
+- 40% to 62%: the distant blue hills, terraced fields and the little temple and pines on the right, as in the reference.
+- 55% to about 88%: a long bank of fat cumulus clouds running edge to edge, painted with thick juicy impasto, warm cream highlights on the tops. The clouds rise over the hills.
+- The important new part: the UNDERSIDES of these clouds must be painted too. The cloud bank does not end in a straight line or in a flat area: its bottom edge is a row of billowing, irregular, rounded hanging lobes of different sizes and depths, each with a shaded belly (cool greyish blue and soft lavender-grey shadow under the lobes, a little reflected warm light at the very rim), like looking at a floating cloud bank from the side. The lowest lobes reach down to about 95% of the image height in a few places; between them the gaps go up to about 78%.
+- Everything that is not cloud, below and between the hanging lobes, is a perfectly flat, uniform chroma-key green #00B140: one single solid colour with NO canvas texture, NO brush strokes, NO shading, NO gradient, NO shadows cast on it. The bottom edge of the image is that green except where lobes hang into it. No green tint or spill on the clouds themselves.
+
+Keep the soft painterly edges of the cloud lobes (they may be slightly feathered by the brush), but the green around them must stay flat. No people, no text, no signature, no border, no frame. Muted, chalky, matte oil colours; not glossy, not digital.

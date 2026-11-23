@@ -104,3 +104,8 @@ run = ['layout tiling']
 [[on-window-detected]]
 if.app-id = 'com.apple.finder'
 run = ['layout floating']
+
+# Quest Log hides its title bar buttons, which AeroSpace reads as a dialog: tile it like a normal window.
+[[on-window-detected]]
+if.app-id = 'com.davafons.questlog'
+run = ['layout tiling']

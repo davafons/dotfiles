@@ -1,0 +1,16 @@
+<%# First child of the hero <section class="relative">. Two art-directed pictures, one per theme;
+    CSS shows one. loading="lazy" keeps the hidden theme's picture from downloading. %>
+<div class="hero-art" aria-hidden="true">
+  <picture class="hero-art__light">
+    <source media="(max-width: 639px)" type="image/avif" srcset="oil-clouds-phone-light.avif">
+    <source media="(max-width: 639px)" type="image/webp" srcset="oil-clouds-phone-light.webp">
+    <source type="image/avif" srcset="oil-clouds-light.avif">
+    <img src="oil-clouds-light.webp" alt="" width="2400" height="1563" decoding="async" loading="lazy" fetchpriority="low">
+  </picture>
+  <picture class="hero-art__dark">
+    <source media="(max-width: 639px)" type="image/avif" srcset="oil-clouds-phone-dark.avif">
+    <source media="(max-width: 639px)" type="image/webp" srcset="oil-clouds-phone-dark.webp">
+    <source type="image/avif" srcset="oil-clouds-dark.avif">
+    <img src="oil-clouds-dark.webp" alt="" width="2400" height="1563" decoding="async" loading="lazy" fetchpriority="low">
+  </picture>
+</div>

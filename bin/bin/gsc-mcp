@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Launch the Google Search Console MCP (AminForou/mcp-gsc, PyPI mcp-search-console) for wariwari.jp.
+# OAuth: a Desktop OAuth client's JSON lives in ~/.config/gsc/client_secrets.json; the first call
+# opens a browser to sign in and the token is cached next to it. Read-only unless
+# GSC_ALLOW_DESTRUCTIVE=true (needed to submit sitemaps).
+set -euo pipefail
+
+secrets="${XDG_CONFIG_HOME:-$HOME/.config}/gsc/client_secrets.json"
+if [[ ! -f "$secrets" ]]; then
+  echo "gsc-mcp: missing $secrets (create a Desktop OAuth client in Google Cloud and save its JSON there)" >&2
+  exit 1
+fi
+
+export GSC_OAUTH_CLIENT_SECRETS_FILE="$secrets"
+GSC_CONFIG_DIR="$(dirname "$secrets")"
+export GSC_CONFIG_DIR
+exec uvx mcp-search-console==0.4.2 "$@"

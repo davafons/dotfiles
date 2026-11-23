@@ -1,36 +1,53 @@
 ---
 name: tasks
-description: "Capture, organize, and complete David's actionable work. Use for ordinary tasks; coordinate with Calendar when a task has a time."
+description: "Capture, organize, and complete David's actionable work as #task lines in his Obsidian vault. Use for ordinary tasks; coordinate with Calendar when a task has a time."
 ---
 
 # Tasks
 
-Tasks are tracked in Fizzy. Treat Fizzy as the source of truth for meaningful work that David intends to complete and review later. Do not turn every calendar reminder or routine into a Fizzy card.
+Tasks live in the Obsidian vault (`$OBSIDIAN_VAULT`, else `~/Documents/Archivum`) as
+`#task` checkbox lines inside the note they belong to. The vault's `How I Work.md`
+is the full system description; read it when a placement is unclear. Fizzy and
+Quest Log are retired (2026-11-30): never create cards or quests.
 
-- Put errands and life administration in `Personal`.
-- Put finite product or engineering work in `Projects`, with one project tag.
-- Put continuing areas such as study or photography in `Ongoing`.
-- Use `Next`, `Today`, `Doing`, and `Done` as workflow states. Keep `Today` small and intentional.
+## Format
 
-Before using the Fizzy CLI, read its internal provider reference. Use
-`$PERSONAL_SKILLS_PROVIDER_DIR/fizzy/SKILL.md` when that variable is set;
-otherwise use `~/.agents/skills/fizzy/SKILL.md`. Provider details are
-intentionally hidden from normal skill discovery; do not copy them into this
-facade. Resolve the target board and check for an existing matching card
-before a write. Read the card back afterward. If another agent changed the
-same card, refresh and reconcile once instead of blindly retrying. Different
-cards may be handled in parallel.
+```
+- [ ] Short imperative title #task #<brand-tag> ⏳ YYYY-MM-DD 📅 YYYY-MM-DD
+    - details, links, context (plain sub-bullets)
+    - [ ] sub-step (plain checkbox without #task; not tracked on its own)
+```
 
-Interpret natural capture requests by their commitment:
+- `#task` makes it a task (the Tasks plugin's global filter). Checkboxes without it are plain lists.
+- `⏳` scheduled = the day David plans to do it (this is how it reaches Today). `📅` due = a real deadline. Omit both when undated.
+- `#someday` = parked, kept out of Today. `#waiting` = blocked on someone else.
+- Brand/product tags: `#davafons #canarioenjapon #imaginate #lostcoords #wariwari #shirabe #yuke #xtend #focus-jev #nadeshiko`. Life tasks need no tag; the note gives context.
+- Complete: change `- [ ]` to `- [x]` and append ` ✅ YYYY-MM-DD` (JST). Never delete a task to complete it.
 
-- "Add groceries to my list" creates a `Personal` task.
-- "I have to do groceries today" is calendar-only when it is just a timed errand; create a `Personal` task when David wants a checklist, shopping plan, or completion history.
-- Meetings with friends, appointments, workouts, meals, chores, and simple reminders are calendar-native by default, not Fizzy tasks.
-- Recurring routines such as gym sessions belong in HEY `habit` plus calendar occurrences, not a new Fizzy card each time.
-- If the request is substantive work, multi-step, needs follow-up, or explicitly asks for a task, create or locate the Fizzy task. If it also has a date or time, hand off to `calendar` for the time block. A time block never replaces a meaningful task.
-- Prefer one card with a description or checklist for a coherent piece of work over many tiny cards. Keep `Today` small and intentional.
+## Where a task goes
 
-For a task-linked time block, keep a concise current `Planned:` line in the card description. Add the provider-returned calendar event permalink when one is available; otherwise record the HEY event ID, local date/time, and calendar name rather than constructing an unverified URL. The matching calendar event carries the direct Fizzy card link or number. If the user later completes the task, close the card; do not remove its planning history. On a meaningful reschedule, retain the old value as a brief `Previously planned:` line; otherwise keep only the current plan. Calendar-only activities retain their history in HEY and do not need a duplicate card.
+Put it under `## Next` (active, about 7 max) or `## Later` (parked) in the owning note,
+creating the section right after the note's intro if it doesn't exist:
 
-For board migrations, tags, columns, exports, and other structural changes,
-stay within this facade and apply the Fizzy adapter's advanced instructions.
+- A product tracked in vostro (wariwari: project `lostcoords/WARI`) → a vostro issue (`vostro issue add` from its repo; assign David's own with `vostro issue update KEY --assignee davafons`), never a vault `#task`. Its brand note only links to the board.
+- Other brand or product work → that brand/product note in `02 🎯 Areas/07 🏷️ Brands/` (for example `LOST COORDS/Shirabe/Shirabe.md`).
+- A finite project → its note in `01 📝 Projects/`.
+- Life, health, money, people, homelab → the area hub (`Life.md`, `Health.md`, `Finance.md`, `People.md`, `Homelab.md`…).
+- Engineering detail inside one repo not in vostro → that repo's `TODO.md`, not the vault. Only a weekly goal for the product goes in the vault.
+- Unclear → append the item to `Inbox.md` and tell David, or ask. Never put the same task in two places.
+
+## Workflow
+
+1. Search before writing: `rg -n "#task" "$VAULT" -g '*.md' | rg -i '<keywords>'`. If a matching open task exists, update it instead of adding another.
+2. Read the target note's surrounding context, edit in place, preserve frontmatter and formatting, then reread the changed lines and report the note path.
+3. Natural requests by commitment:
+   - "Add groceries to my list" → a task in `Life.md` (or the shopping list note if one exists).
+   - "I have to do X today" → a task with `⏳` today; if it's just a timed errand, a calendar event is enough.
+   - Appointments, meetups, workouts, meals, chores, simple reminders → calendar only (see `calendar`).
+   - Routines → calendar `Routines`/`Training`; their steps live in the routine note as plain checkboxes.
+   - Time-limited wishes that should guide free-time plans ("Lisa wants to see Christmas illuminations this year") → a bullet in the vault's `02 🎯 Areas/04 🎯 Goals/Season.md` with who and the window, not a task.
+   - Substantive, multi-step, or follow-up work → one task with sub-steps, not many tiny tasks.
+4. A task with a time: add `⏳ date` to the task and hand off to `calendar` for the block. Put the note's name in the event description. A time block never replaces the task.
+5. "What's on today/this week?" → read open `#task` lines (or `Today.md`'s queries): `⏳`/`📅` on or before today, then the next 7 days, then `#waiting`. Exclude `#someday` unless asked.
+
+`Today.md` is a generated view (Tasks plugin queries). Don't write tasks into it.

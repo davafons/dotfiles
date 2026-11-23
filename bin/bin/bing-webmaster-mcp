@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Launch the Bing Webmaster Tools MCP (zizzfizzix/mcp-server-bwt) for wariwari.jp.
+# The API key (Bing Webmaster Tools → Settings → API access) stays in the macOS Keychain.
+set -euo pipefail
+
+keychain_service="com.davafons.codex.mcp-bing-webmaster"
+key="$(security find-generic-password -a "${USER}" -s "$keychain_service" -w 2>/dev/null)" || {
+  echo "bing-webmaster-mcp: missing Keychain item '$keychain_service'" >&2
+  echo "  save it with: security add-generic-password -a \"\$USER\" -s $keychain_service -w" >&2
+  exit 1
+}
+
+export BING_WEBMASTER_API_KEY="$key"
+unset key
+exec uvx mcp-server-bwt==0.2.0 "$@"

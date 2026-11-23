@@ -1,57 +1,34 @@
 # yuke
 
-Fresh profile for yuke. Stow links `.config/yuke` into `~/.config/yuke`.
+Stow links `.config/yuke` into `~/.config/yuke`. This profile uses yuke 0.5.0
+with the session record patch at `davafons/record-v0.5.0` in `~/workspace/yuke`.
+Upgrade to a release that supports session records before you replace this build.
+After changing `plugins.lock`, run `yuke plugin sync --locked`.
 
-It runs a local build of yuke: upstream main plus my open pull requests, installed by the official installer to `~/.local/bin/yuke` and `~/.local/lib/yuke`.
-Do not run `yuke update`. It installs the official nightly, which lacks those pull requests, and the profile then fails to load (`bundled.chat.favorites` is an unknown option there).
-It loads upstream plugins from `lostcoords/yuke-plugins` as Git entries pinned in `plugins.lock`.
-After a changed `plugins.lock`, run `yuke plugin sync --locked`.
+## Profile changes for 0.5.0
 
-The old profile stays in `../yuke-rust` and still runs as `yuke-rust` on the native release of `davafons/rust-plugins`.
-Each plugin came back here only after a review. Every row of the tracker below is done. Delete `yuke-rust` after the open pull requests merge.
+Yuke now completes external `@` paths, streams subprocess output through
+`Command.spawn()`, and quits on two presses of Ctrl+C. The `profile-prompt`
+plugin reads `SYSTEM.md` and replaces the base prompt through `prompt.build`.
 
-## Local build
+The profile keeps local ports of `dashboard`, `questions`, `speed`, and
+`usage` from lostcoords/yuke-plugins. Herdr stays pinned to its upstream repository.
+They use the 0.5.0 chat and socket APIs. Open the usage view with `/usage` or
+press `u` on the dashboard.
 
-The checkout is `~/workspace/yuke` (jj). The bookmark `davafons/local` is a merge of `main@origin` and each open pull request branch:
+The local `shell` plugin runs `!command` from the composer. With an open
+session, it saves the command and output without starting a model turn.
+This build lacks piped subprocess input for the plugin's sudo commands.
 
-| Pull request | Bookmark | Replaces |
-| --- | --- | --- |
-| lostcoords/yuke#16 | `davafons/system-prompt` | the `personal` plugin: yuke reads `SYSTEM.md` |
-| lostcoords/yuke#17 | `davafons/model-favorites` | the `models` plugin: `bundled.chat.favorites` |
-| lostcoords/yuke#18 | `davafons/path-completion` | the `path-completion` plugin: `@~/`, `@../`, and `@/absolute` paths complete |
-| lostcoords/yuke#19 | `davafons/ctrl-c-quit` | the layered Ctrl+C of `controls`: a second ctrl+c in an empty draft quits |
-| lostcoords/yuke#20 | `davafons/thought-durations` | the thought times of `run-feedback`: a saved thought shows `Thought · 8s` |
-| lostcoords/yuke#21 | `davafons/session-record` | `SessionHandle.record`: `!command` saves its output with no model turn |
-| lostcoords/yuke#22 | `davafons/process-spawn` | `Command.spawn`: piped stdin and streamed output, for `!command` and `sudo -S` |
-| lostcoords/yuke#23 | `davafons/optional-services` | `optionalUses` and `ctx.find`: `usage` adds `u` to the dashboard menu without a need for the dashboard |
+Model favorites and saved thought durations are available in the previous
+source stack at `davafons/local` in `~/workspace/yuke`.
 
-Rebuild after a pull request changes, after upstream main moves, or after a merge:
+Logins and sessions are in `~/.local/share/yuke`. The separate `yuke-rust`
+profile and its sessions are in their existing folders.
 
-```sh
-cd ~/workspace/yuke
-jj git fetch --remote origin
-# Each open pull request branch rebases onto upstream main. Drop a branch from the merge after its pull request merges.
-jj rebase -b davafons/system-prompt -b davafons/model-favorites -b davafons/path-completion -b davafons/ctrl-c-quit -b davafons/thought-durations -b davafons/session-record -b davafons/process-spawn -b davafons/optional-services -o main@origin
-jj new main@origin davafons/system-prompt davafons/model-favorites davafons/path-completion davafons/ctrl-c-quit davafons/thought-durations davafons/session-record davafons/process-spawn davafons/optional-services -m "local: yuke main with my open pull requests"
-# #20 and #21 meet in one test: the merge passes `&[]` as the new durations argument at `crates/engine/src/turn_state/tests.rs` (the record test).
-jj bookmark set davafons/local -r @ --allow-backwards
-jj new davafons/local          # Git HEAD must be the merge, so the package names its commit and is not dirty
-mise run check
-mise exec -- python3 tools/package.py --nightly
-bash tools/install.sh target/packages/yuke-aarch64-macos.tar.gz
-```
+## Historical port tracker
 
-When every pull request has merged and shipped in the nightly, go back to the official build with `yuke update`.
-
-## Live state
-
-| Path | Contents |
-| --- | --- |
-| `~/.config/yuke/tsconfig.json` | Written by the installer |
-| `~/.local/share/yuke/auth.json` | Logins, copied from `yuke-rust` on 2026-11-22 |
-| `~/.local/share/yuke/sessions*` | Chat store. Old chats stay in `~/.local/share/yuke-rust` |
-
-## Port tracker
+This records the migration to the November local build before 0.5.0.
 
 For each plugin, check upstream yuke and `yuke-plugins` first. Then pick one result:
 
