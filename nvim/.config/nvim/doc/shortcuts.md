@@ -8,7 +8,7 @@ letters are separate keypresses. Capital letters matter.
 ## Learn in this order
 
 1. Find code: ,Space / ,/, gd / gr / K, Ctrl-o to return.
-2. Review agent work: ,jd, ]c / [c, ]f / [f, gf, ,aa / ,ap / ,aS.
+2. Review agent work: ,jd, ]c / [c, ]f / [f, and gf.
 3. Edit with a sentence: operator + motion or text object. Repeat with a count or .
 4. Use registers, the jumplist, marks and macros instead of repeated manual work.
 
@@ -139,56 +139,6 @@ reveal them. These reviews need a Git-backed repository. Git staging, discard an
 disabled in your config. Use jj in the shell for version-control changes.
 In particular, use your checked jj push alias when publishing.
 
-## Herdr: code to agent and back
-
-In Herdr, Ctrl-a then r opens changes in the full shared Code tab. Ctrl-a e
-or ,ab returns to the source pane. Reviews start inline with the file list
-hidden; ,b shows the list and t changes layout. The editor keeps unsaved edits
-and queued comments. This needs the local david.code plugin and .git for diffs.
-The older david.review.toggle action still opens a per-agent split without a hotkey.
-
-| Keys / command | What it does |
-| --- | --- |
-| Ctrl-h / Ctrl-j / Ctrl-k / Ctrl-l | Navigate Neovim splits, then adjacent Herdr panes, in normal mode |
-| ,ad / :HerdrCode | Toggle files / checkout changes in the shared Code editor |
-| ,as | Choose a recipient and send queued tags in the shared Code editor |
-| ,at | Choose the default agent for questions and review comments |
-| ,ab | Return to the source Herdr pane from Code or a legacy review |
-| :HerdrReviewReturn | Return to the source pane from a legacy review |
-| :HerdrReviewOpen | Reopen current checkout changes in the legacy review editor |
-| ,ac | Compose a question about the current line or visual selection |
-| ,ar | Compose a follow-up for that agent |
-| ,aa | Queue a review comment on the current line or visual selection |
-| ,al | List queued comments and jump to their locations |
-| ,ap | Preview the combined review prompt before sending |
-| ,aS | Send queued comments; shared Code asks for a recipient first |
-| ]r / [r | Next / previous agent edit tracked by herdr-nvim |
-| ,ak | Mark the tracked edit reviewed; this clears its review mark |
-| :HerdrPickFile | Pick a file mentioned or touched by agents |
-| :HerdrClear | Clear queued annotations |
-| :checkhealth herdr-nvim | Check the companion binary and Herdr integration |
-
-Review loop: ,jd -> ]c and ]f -> gf on a suspicious change -> ,aa -> ,ap -> ,aS.
-Use ,ac for a question about one place. Questions and comments keep focus here;
-Ctrl-h/j/k/l lets you return to the agent pane when it is adjacent. Normal-mode
-navigation does not replace completion or terminal-mode controls.
-
-In shared Code, questions use the default agent; every tag delivery asks for a
-recipient first. ,as, ,aS and :HerdrSend all open that picker. Escape cancels and
-keeps queued tags. Opening from another agent changes the return destination,
-not the default recipient. q closes the diff to files; Ctrl-a e returns to Herdr.
-
-In a legacy split review, questions and comments target the invoking agent.
-A missing agent or changed reported session refuses sending and preserves
-comments; ,at explicitly selects the current/new target. q also returns to
-the source pane. The editor survives; david.review.toggle reuses it.
-
-Tracked edits depend on supported agent transcripts. The pinned herdr-nvim docs
-list Claude Code and pi for transcript-based replies/edits; do not assume Codex
-or shell edits will create ]r marks. CodeDiff still shows repository changes.
-Marking an edit reviewed is different from recording it in jj. Agent-only
-attribution and historical checkpoints remain deferred.
-
 ## Editing without fighting Vim
 
 | Keys | What it does |
@@ -293,4 +243,4 @@ choose the project with ,tp first if needed. Persistent undo keeps 10,000 levels
 
 Formatting follows repository tooling. No save-time formatting or LSP fallback;
 in particular, Nadeshiko's Vue formatting stays disabled by its Biome config.
-Tests, debugger workflows and agent execution belong in Herdr.
+Tests, debugger workflows and agent execution run in Rex.

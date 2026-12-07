@@ -265,9 +265,7 @@ with tempfile.TemporaryDirectory(prefix="nvim-formatting-tests-") as temporary:
         NVIM_TEST_ROOT=str(root),
         CARGO_NET_OFFLINE="true",
     )
-    for key in list(environment):
-        if key.startswith("HERDR_") or key == "NVIM_APPNAME":
-            environment.pop(key)
+    environment.pop("NVIM_APPNAME", None)
     try:
         biome = Path.home() / ".local/share/nvim/personal/mason/bin/biome"
         for name, expected in [("control.js", True), ("yuke-rust/.config/yuke-rust/plugins/control.js", False)]:

@@ -126,9 +126,7 @@ with tempfile.TemporaryDirectory(prefix="nvim-enhancements-tests-", ignore_clean
                        XDG_STATE_HOME=str(root / "state"), XDG_CACHE_HOME=str(root / "cache"),
                        NVIM_TEST_LUA=str(source), NVIM_TEST_BIGFILE=str(big),
                        NVIM_TEST_MINIFIED=str(minified))
-    for key in list(environment):
-        if key.startswith("HERDR_") or key == "NVIM_APPNAME":
-            environment.pop(key)
+    environment.pop("NVIM_APPNAME", None)
     result = run_probe(CONFIG, root, environment, PROBE)
     assert source.read_text() == original, "Checks changed the file on disk"
     print("Neovim enhancement checks passed:", result)

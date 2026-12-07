@@ -196,9 +196,7 @@ with tempfile.TemporaryDirectory(prefix="nvim-markdown-tests-") as temporary:
     environment = dict(os.environ, XDG_CONFIG_HOME=str(config_home),
                        XDG_STATE_HOME=str(root / "state"), XDG_CACHE_HOME=str(root / "cache"),
                        NVIM_TEST_MARKDOWN=str(source))
-    for key in list(environment):
-        if key.startswith("HERDR_") or key == "NVIM_APPNAME":
-            environment.pop(key)
+    environment.pop("NVIM_APPNAME", None)
     command = "lua coroutine.wrap(function() local ok, err = pcall(assert(loadfile(" + json.dumps(str(probe)) + "))); " \
               "if not ok then io.stderr:write(tostring(err) .. '\\n'); vim.cmd('cquit 1') end end)()"
     result = subprocess.run([NVIM, "--headless", "-n", "-i", "NONE", "-u", str(CONFIG / "init.lua"),

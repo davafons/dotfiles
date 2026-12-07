@@ -62,7 +62,7 @@ credentials, or provider behavior.
 ## Cleanup
 
 Each driver owns its private process teardown. Never kill by process name or stop the user's
-Herdr, tmux, Neovim, or Yuke session. Keep the evidence directory after failures too.
+Rex, tmux, Neovim, or Yuke session. Keep the evidence directory after failures too.
 These drives use background PTYs. They do not use the clipboard, play audio, or activate a desktop app.
 
 ## Helpers

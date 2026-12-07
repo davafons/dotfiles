@@ -162,9 +162,7 @@ with tempfile.TemporaryDirectory(prefix="nvim-statusline-tests-") as temporary:
         NVIM_TEST_ROOT=str(root),
         NVIM_TEST_SCREEN=str(evidence / "screen.txt"),
     )
-    for key in list(environment):
-        if key.startswith("HERDR_") or key == "NVIM_APPNAME":
-            environment.pop(key)
+    environment.pop("NVIM_APPNAME", None)
     try:
         result = run_probe(CONFIG, root, environment, PROBE)
         for name, content in files.items():

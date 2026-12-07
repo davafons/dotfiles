@@ -14,7 +14,6 @@ jj-work/.config/jj/conf.d/*.toml
 jj/.config/jj/repos/
 
 # Local build output and editor logs
-herdr/.config/herdr/local-plugins/*/target/
 nvim/nvim.log
 nvim/.ruby-lsp/
 

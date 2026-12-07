@@ -30,6 +30,15 @@ for _, path in ipairs(vim.fn.glob(config .. "/lua/**/*.lua", false, true)) do
   assert(chunk, path .. ": " .. tostring(err))
 end
 assert(vim.g.mapleader == ",")
+local first_window = vim.api.nvim_get_current_win()
+vim.cmd("rightbelow vsplit")
+local second_window = vim.api.nvim_get_current_win()
+vim.api.nvim_feedkeys(vim.keycode("<C-h>"), "xt", false)
+assert(vim.api.nvim_get_current_win() == first_window, "Ctrl-h did not focus the left split")
+vim.api.nvim_feedkeys(vim.keycode("<C-l>"), "xt", false)
+assert(vim.api.nvim_get_current_win() == second_window, "Ctrl-l did not focus the right split")
+vim.cmd.close()
+
 assert(vim.o.shiftwidth == 2)
 assert(vim.o.expandtab and vim.go.relativenumber)
 assert(vim.o.clipboard == "", "Startup must not enable automatic clipboard sync")
@@ -83,9 +92,7 @@ vim.api.nvim_input("<Esc>")
 assert(wait_until(3000, function() return vim.api.nvim_get_mode().mode == "n" end))
 assert(vim.api.nvim_buf_get_name(0) ~= vim.env.NVIM_TEST_FILE, "Canceling path completion opened the file")
 local lazy = require("lazy")
-lazy.load({ plugins = { "jj.nvim", "codediff.nvim", "herdr-nvim" } })
-assert(type(require("config.herdr_review").setup) == "function")
-assert(type(require("herdr-nvim.ask").set_target) == "function")
+lazy.load({ plugins = { "jj.nvim", "codediff.nvim" } })
 assert(type(require("codediff.config").options) == "table")
 local projects = require("config.projects")
 local original_cwd = vim.fn.getcwd()
@@ -151,7 +158,7 @@ local file_buffer = vim.api.nvim_get_current_buf()
 require("config.shortcuts").open()
 assert(vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":t") == "Vim shortcuts")
 assert(vim.bo.readonly and not vim.bo.modifiable)
-assert(table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), "\n"):find("Herdr"))
+assert(table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), "\n"):find("CodeDiff"))
 vim.api.nvim_feedkeys("q", "xt", false)
 assert(vim.api.nvim_get_current_buf() == file_buffer)
 assert(vim.bo.modified, "Closing the guide lost the unsaved file")
@@ -173,9 +180,7 @@ with tempfile.TemporaryDirectory(prefix="nvim-config-tests-") as temporary:
     environment = dict(os.environ, XDG_CONFIG_HOME=str(config_home),
                        XDG_STATE_HOME=str(root / "state"), XDG_CACHE_HOME=str(root / "cache"),
                        NVIM_TEST_FILE=str(source), NVIM_TEST_PROJECT=str(project))
-    for key in list(environment):
-        if key.startswith("HERDR_") or key == "NVIM_APPNAME":
-            environment.pop(key)
+    environment.pop("NVIM_APPNAME", None)
     result = run_probe(CONFIG, root, environment, PROBE)
     print("Neovim config checks passed:", result)
     assert source.read_text() == "original fixture\nunmatched second line\n"

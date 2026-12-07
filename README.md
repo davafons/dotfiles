@@ -54,7 +54,7 @@ On macOS, put that export at
 `600`. The helper uses only the `wake` URL and never prints it.
 
 The ordinary aliases `tower`, `tower-lan`, and `tower-tailnet` never send a
-wake request. Keep background tools such as Herdr on these passive aliases so
+wake request. Keep background tools such as Rex on these passive aliases so
 reconnects cannot wake an idle machine. SCP and SFTP wake Tower only when
 explicitly using `tower-wake`. Inspecting settings with `ssh -G tower-wake`
 does not wake it. Normal idle sleep remains enabled, and the wake hook does
@@ -67,9 +67,8 @@ ssh tower-wake hostname
 
 ## Verify configuration behavior
 
-Project-local [Yuke](.agents/skills/verify-yuke-profile/SKILL.md),
-[Herdr](.agents/skills/verify-herdr-profile/SKILL.md), and
-[Neovim](.agents/skills/verify-neovim-profile/SKILL.md) verification skills map
+Project-local [Yuke](.agents/skills/verify-yuke-profile/SKILL.md)
+and [Neovim](.agents/skills/verify-neovim-profile/SKILL.md) verification skills map
 user-facing features to the existing isolated drivers. Follow their Doctor and
 Drive instructions. Keep evidence after teardown and do not reload or automate
 your active desktop session as part of a check. The

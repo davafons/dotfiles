@@ -161,9 +161,7 @@ with tempfile.TemporaryDirectory(prefix="nvim-mcat-tests-") as temporary:
                        XDG_CACHE_HOME=str(root / "cache"), NVIM_TEST_MARKDOWN=str(source),
                        NVIM_TEST_NEW_FILE=str(project / "new.md"), NVIM_TEST_RECEIPTS=str(receipts),
                        NVIM_TEST_FAILURE=str(failure), NVIM_TEST_MCAT_ONLY=str(mcat_only))
-    for key in list(environment):
-        if key.startswith("HERDR_") or key == "NVIM_APPNAME":
-            environment.pop(key)
+    environment.pop("NVIM_APPNAME", None)
     result = run_probe(CONFIG, root, environment, PROBE)
     assert result == {"passed": True, "launches": 4}
     assert not (root / "PWNED").exists() and not (project / "PWNED").exists()

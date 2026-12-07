@@ -13,6 +13,11 @@ map("n", "<leader><Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highligh
 map("n", "<leader>bd", "<cmd>bdelete<cr>", { desc = "Delete buffer" })
 map("x", "<leader>p", [["_dP]], { desc = "Replace selection without replacing yank" })
 
+-- Ctrl-direction focuses a split in normal mode.
+for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+  map("n", "<C-" .. key .. ">", "<C-w>" .. key, { desc = "Focus split " .. direction })
+end
+
 -- Ctrl-w followed by Ctrl-direction moves the window itself.
 map("n", "<C-w><C-h>", "<C-w>H", { desc = "Move window left" })
 map("n", "<C-w><C-j>", "<C-w>J", { desc = "Move window down" })

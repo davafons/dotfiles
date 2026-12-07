@@ -50,11 +50,6 @@
     },
     {
       "git": "https://github.com/xyaman/dotfiles",
-      "folder": "yuke/.config/yuke/plugins/herdr",
-      "commit": "5d6e339bfa078fdcd19e19818e40cb213e9fef77"
-    },
-    {
-      "git": "https://github.com/xyaman/dotfiles",
       "folder": "yuke/.config/yuke/plugins/web",
       "commit": "5d6e339bfa078fdcd19e19818e40cb213e9fef77"
     }

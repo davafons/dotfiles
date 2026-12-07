@@ -12,7 +12,7 @@ Yuke now completes external `@` paths, streams subprocess output through
 plugin reads `SYSTEM.md` and replaces the base prompt through `prompt.build`.
 
 The profile keeps local ports of `dashboard`, `questions`, `speed`, and
-`usage` from lostcoords/yuke-plugins. Herdr stays pinned to its upstream repository.
+`usage` from lostcoords/yuke-plugins.
 They use the 0.5.0 chat and socket APIs. Open the usage view with `/usage` or
 press `u` on the dashboard.
 
@@ -43,10 +43,10 @@ For each plugin, check upstream yuke and `yuke-plugins` first. Then pick one res
 | ✓ | btw | upstream | Loaded from `yuke-plugins` |
 | ✓ | subagents | upstream | Loaded from `yuke-plugins`. Compare with agent-tools |
 | ✓ | titles | upstream | Loaded from `yuke-plugins`. Models in `~/.local/share/yuke/plugins/titles/settings.json`: `claude-bridge/haiku`, then `openai-codex/gpt-5.6-luna` (low) |
-| ✓ | mailbox | upstream | Loaded from `yuke-plugins`. Overlaps herdr and project-work messages |
+| ✓ | mailbox | upstream | Loaded from `yuke-plugins`. Overlaps project-work messages |
 | ✓ | providers: `input`, `output`, `tools` model fields | drop | Not needed. Stock reads none of these fields to gate a request: a custom model gets images (checked with a fake provider: the request carries the `image` block). `catalog/list` only reports `input` |
 | ✓ | models | contribute | PR lostcoords/yuke#17 (in the local build): aliases are `bundled.chat.favorites` in `config.json`; `/model` lists them first, each has `/<name>` and an optional key, `*` takes the newest version. Plugin deleted. Dropped: startup model (stock saves the last choice), effort picker, alias editor |
-| ✓ | navigation | drop | Glue only: the `personal-navigation` service (`openSession` with a Herdr fallback, `openFile` in Herdr Code). Used by herdr, search, sessions-reworked. Fold it into herdr if herdr returns; else stock `chat.show` is enough |
+| ✓ | navigation | drop | Stock `chat.show` opens sessions directly |
 | ✓ | solarized-theme | contribute | Ported. Adds `solarized`; `/themes` saves the choice. Dropped `dialog.border` (gone in stock). PR lostcoords/yuke-plugins#3 (`themes/solarized`). Loaded from the PR branch `davafons/solarized-theme`. After the merge, set its `ref` to `main` |
 | ✓ | prompt-history | upstream | Dropped. The composer browses this session's messages with `up`/`down` from an empty draft, with images. Lost: `/history` picker (`ctrl+x p`, contribute candidate), browsing over a draft, `ctrl+k`/`ctrl+j` in Normal mode, the "working <message>" row |
 | ✓ | path-completion | upstream + contribute | Dropped. The bundled `files` plugin completes `@` paths in the session folder (fuzzy, Git-aware). PR lostcoords/yuke#18 (in the local build) adds `@./`, `@../`, `@~/`, and `@/absolute` paths outside the session folder. Bare paths without `@` stay off. Lost: folder-only lists for `/cd` (workspace) |
@@ -54,7 +54,7 @@ For each plugin, check upstream yuke and `yuke-plugins` first. Then pick one res
 | ✓ | controls | contribute | Layered Ctrl+C: PR lostcoords/yuke#19 (second ctrl+c in an empty draft quits, in the local build) and PR lostcoords/yuke-plugins#4 (ctrl+c leaves Insert/Visual, vim loaded from `davafons/vim-ctrl-c`). Dropped: Ctrl+H/J/K/L pane focus (stock `ctrl+k h/j/k/l`), `/exit`, `/close`, `/clear` aliases (stock `/quit`, `/new`), `/panel` (stock `ctrl+k v/s/c`), `ctrl+x b` for btw (stock `ctrl+k b` works) |
 | ✓ | workspace | drop | Not used. `/cd` forked the session into another folder through the native fork destination; `/pwd` showed the folder (the status bar shows it) |
 | ✓ | session-fork | drop | Not used. A `fork_session` model tool over `sessions.fork` (stock), with a folder option that needed the native branch |
-| ✓ | sessions-reworked | upstream | Dropped. Stock `/sessions` has the folder/every-folder scope (`tab`), state marks, model, age, and fuzzy filter. Lost (not needed): delete with `ctrl+d`, more than 100 rows, refresh, `/resume` alias, Herdr owner jump |
+| ✓ | sessions-reworked | upstream | Dropped. Stock `/sessions` has the folder/every-folder scope (`tab`), state marks, model, age, and fuzzy filter. Lost (not needed): delete with `ctrl+d`, more than 100 rows, refresh, `/resume` alias |
 | ✓ | search | drop | Not used. `/search`: SQLite full-text search of chat text and workspace files through a Python helper, with preview and jump to the message or file |
 | ✓ | peek | upstream | Dropped: btw (loaded) asks side questions about the session without messaging it. Lost: `/peek provider/model` to ask with another model |
 | ✓ | loop | upstream | Dropped. Stock background jobs (`exec` with `background: true`) wake the session when a command such as `gh run watch` ends. Lost: polling on a timer for things without a watch command |
@@ -64,8 +64,7 @@ For each plugin, check upstream yuke and `yuke-plugins` first. Then pick one res
 | ✓ | step-trace | drop | Not used. Debug tracing of tools and the event loop, off by default |
 | ✓ | yuke-clarify | contribute | Rewritten on stock APIs: PR lostcoords/yuke-plugins#7 (`plugins/questions`), loaded from branch `davafons/questions`. `ask_user` queues questions without a wait, the bar counts them, `/questions` answers them in the stock question view, and Esc keeps them for later. Dropped: the Python store and the custom inbox. Lost: requests do not survive a restart |
 | ✓ | web | upstream (xyaman) | Dropped for `web` of xyaman/dotfiles (Git entry, pinned in `plugins.lock`): same Monid/TinyFish tools, with tests, a 50 KiB cap that saves the full output to a file, async polling, and detailed errors. The key is `~/.local/share/yuke/monid.key`; the `yuke` function in `shell/.bashrc.d/51_functions.sh` passes it as `MONID_API_KEY` to yuke only. Candidate for yuke-plugins if xyaman agrees |
-| ✓ | project-work | drop | Shared tasks with claims across checkouts, a SQLite store through Python helpers, Herdr presence, and read-only GitHub reads. Upstream mailbox covers messages between sessions, and the agent reads GitHub with `gh` |
-| ✓ | herdr | upstream (xyaman) | Dropped for `herdr` of xyaman/dotfiles (Git entry): reports idle, working, and blocked over all open sessions, and releases the pane on exit. Checked in a Herdr pane. Lost: blocked after a failed turn, `resume_argv` and the title as pane metadata (PR candidate for xyaman), click a file reference to open it in Herdr Code (`david.code`, personal candidate), jump to the pane of a session (not used) |
+| ✓ | project-work | drop | Shared tasks with claims across checkouts, a SQLite store through Python helpers, and read-only GitHub reads. Upstream mailbox covers messages between sessions, and the agent reads GitHub with `gh` |
 | ✓ | build-status | upstream | Dropped: the empty chat pane of stock shows the version, and `yuke --version` prints it |
 | ✓ | sudo-command | contribute | Generic plugin `shell` ([yuke-plugins#9](https://github.com/lostcoords/yuke-plugins/pull/9)) on two core PRs: lostcoords/yuke#21 (`SessionHandle.record`) and #22 (`Command.spawn`). `!command` saves its output with no model turn. `!sudo` takes literal arguments only. The tool `sudo_command` shows the exact arguments first. The password goes through `sudo -A -k` and a FIFO askpass: no Python helper, no cached credential, and never to stdin of the command |
 | ✓ | dashboard | contribute | PR lostcoords/yuke-plugins#10 (`plugins/dashboard`), loaded from branch `davafons/dashboard`; after the merge, set its `ref` to `main`. A centered start screen over the stock empty view (icon, "yuke", "unleash your harness", folder, model, version) with one-key actions: `r` sessions, `m` model, `t` themes, `l` sign in, `c` commands, `q` quit. The service `dashboard` lets other plugins add a row with `addItem`; `usage` adds `u`. Keys work in a fresh empty draft before the first typed key, or in Vim Normal mode; `i` types a message. Dropped: search and project tasks (plugins dropped) |

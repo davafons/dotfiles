@@ -35,5 +35,5 @@ mcat notes.md -o image --silent > /tmp/markdown-preview.png
 file /tmp/markdown-preview.png
 ```
 
-Test in a native Ghostty split before trying a Herdr or tmux pane.
+Test in a native Ghostty split before trying a Rex or tmux pane.
 For options, run `mcat --help` or consult the [upstream documentation](https://github.com/Skardyy/mcat).

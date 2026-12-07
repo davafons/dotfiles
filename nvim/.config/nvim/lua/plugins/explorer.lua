@@ -18,7 +18,7 @@ return {
       on_attach = function(buf)
         local api = require("nvim-tree.api")
         api.map.on_attach.default(buf)
-        -- Leave Ctrl-k to the shared Neovim/Herdr navigation mapping.
+        -- Leave Ctrl-k to the split navigation mapping.
         vim.keymap.del("n", "<C-k>", { buffer = buf })
         vim.keymap.set("n", "?", api.tree.toggle_help, { buffer = buf, desc = "Tree help", nowait = true })
       end,

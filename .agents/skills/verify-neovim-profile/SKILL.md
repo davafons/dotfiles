@@ -79,7 +79,7 @@ quality, external credentials, or provider routing.
 Each driver owns its private process/session teardown. It must finish before
 another drive starts. On failure, inspect that drive's saved logs and confirm
 its owned processes stopped before retrying. Never kill by process name or stop
-the user's Herdr, tmux, Neovim, or Yuke session. Retain the evidence directory,
+the user's Rex, tmux, Neovim, or Yuke session. Retain the evidence directory,
 including after failures. Confirm `drive.log` and any named artifacts still exist.
 
 Native GUI activation and system-wide input require permission for that run.

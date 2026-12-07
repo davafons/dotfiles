@@ -43,10 +43,6 @@
       "folder": "yuke/.config/yuke/plugins/web"
     },
     {
-      "git": "https://github.com/xyaman/dotfiles",
-      "folder": "yuke/.config/yuke/plugins/herdr"
-    },
-    {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/rex",
       "ref": "davafons/rex"

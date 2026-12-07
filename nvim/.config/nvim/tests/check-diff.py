@@ -129,9 +129,7 @@ with tempfile.TemporaryDirectory(prefix="nvim-diff-tests-", ignore_cleanup_error
     (project / "extra.txt").write_text("after extra\n")
     environment = dict(os.environ, XDG_CONFIG_HOME=str(config_home), XDG_STATE_HOME=str(root / "state"),
                        XDG_CACHE_HOME=str(root / "cache"), NVIM_TEST_PROJECT=str(project))
-    for key in list(environment):
-        if key.startswith("HERDR_") or key == "NVIM_APPNAME":
-            environment.pop(key)
+    environment.pop("NVIM_APPNAME", None)
     result = run_probe(CONFIG, root, environment, PROBE)
     assert source.read_text() == original
     print("Neovim diff checks passed:", result)

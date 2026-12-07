@@ -10,7 +10,6 @@ return {
     opts = {
       keymap = {
         preset = "enter",
-        -- Herdr owns Ctrl-n/p for pane cycling; use arrows in completion menus.
         ["<C-n>"] = false,
         ["<C-p>"] = false,
       },

@@ -1,8 +1,8 @@
 # Personal Neovim configuration
 
-Standalone Neovim with lazy.nvim, Solarized, nvim-tree, fzf-lua, Treesitter, native LSP, blink.cmp, Rails navigation and jj/Herdr review tools.
+Standalone Neovim with lazy.nvim, Solarized, nvim-tree, fzf-lua, Treesitter, native LSP, blink.cmp, Rails navigation and jj review tools.
 
-AI assistance and tests run in Herdr. Plugins, parsers and Mason tools are installed separately under ~/.local/share/nvim/personal, preserving the previous LazyVim runtime. Versions are pinned in the plugin specs and lazy-lock.json.
+AI assistance and tests run in Rex. Plugins, parsers and Mason tools are installed separately under ~/.local/share/nvim/personal, preserving the previous LazyVim runtime. Versions are pinned in the plugin specs and lazy-lock.json.
 
 ## Personal defaults
 
@@ -25,11 +25,11 @@ listed. LSP progress symbols come from lualine's existing component.
 
 Starting nvim without a file opens the Snacks dashboard, the same dashboard plugin used by LazyVim. Its keys are f (find files), n (new file), g (search text), r (recent files), p (recent projects), c (configuration), s (restore session), l (plugins), ? (Vim shortcuts), and q (quit). The homepage also shows a compact learning reminder. File/project choices use fzf-lua. Projects come from recently opened files in jj or Git repositories; choosing one changes directory and opens its file picker. Session restoration stays explicit.
 
-Open the full [Vim field guide](doc/shortcuts.md) with ,h or :VimShortcuts from anywhere. It opens a read-only tab: / searches the guide, n/N move between matches, and q returns to your previous tab. It covers custom mappings, native motions, operators and text objects, registers, macros, splits, LSP, Rails and the Herdr review loop. Learn operator + motion first, then counts and the repeat command (.).
+Open the full [Vim field guide](doc/shortcuts.md) with ,h or :VimShortcuts from anywhere. It opens a read-only tab: / searches the guide, n/N move between matches, and q returns to your previous tab. It covers custom mappings, native motions, operators and text objects, registers, macros, splits, LSP, Rails and CodeDiff. Learn operator + motion first, then counts and the repeat command (.).
 
 | Keys | Action |
 | --- | --- |
-| Ctrl-h/j/k/l | Navigate Neovim splits and adjacent Herdr panes |
+| Ctrl-h/j/k/l | Navigate Neovim splits |
 | Ctrl-w s / Ctrl-w v | Native horizontal / vertical split |
 | ,y / ,Y | Copy selection or line to system clipboard |
 | ,Esc / ,bd | Clear search highlights / delete buffer |
@@ -45,9 +45,6 @@ Open the full [Vim field guide](doc/shortcuts.md) with ,h or :VimShortcuts from 
 | ,df / ,xx / ,xX | Line / project / buffer diagnostics |
 | ,jd / ,jf / ,jm | JJ change / file against parent / changes since main |
 | ,jl / ,js | JJ log / status |
-| ,ac / ,ar / ,at | Ask about code / follow up / choose Herdr agent |
-| ,aa / ,al / ,ap / ,aS | Queue / list / preview / send review comments |
-| ]r / [r / ,ak | Next / previous tracked agent edit / mark reviewed |
 | ,cf / ,cl | Format explicitly / run linters |
 | ,ra / ,rr | Rails alternate / related file |
 | ,rm / ,rc / ,rv | Rails model / controller / view lookup |
@@ -73,7 +70,7 @@ syntax highlighting inside fenced code blocks remain unchanged.
 
 For proportional-font reading, save with :w and press ,mv (or run :McatPreview).
 It launches `mcat -I --kitty` in a native Ghostty split to the right, including
-when Neovim runs inside Herdr. Ghostty must be the active app. The preview reads
+when Neovim runs inside Rex. Ghostty must be the active app. The preview reads
 the saved file and starts in its directory; it never saves your buffer. Quit mcat
 with q, then save and launch again to refresh.
 Each launch opens a new split. Use ,ms instead for live previews of unsaved edits.
@@ -111,23 +108,18 @@ vtsls prefers each workspace's TypeScript SDK and enables the Vue plugin with it
 
 :ConformInfo shows formatter availability for the current file; :checkhealth vim.lsp shows language-server status. Diagnostics come from language servers and nvim-lint; Treesitter handles syntax highlighting, folding and text objects, with Solarized supplying colors. Mason installs tools; it does not itself run formatting or lint checks.
 
-CodeDiff/jj review supports Git-backed jj repositories. Git staging/discard maps and jj.nvim push shortcuts are disabled; use the checked jj push alias in Herdr.
+CodeDiff/jj review supports Git-backed jj repositories. Git staging/discard maps and jj.nvim push shortcuts are disabled; use the checked jj push alias in your terminal.
 
 File and text search resolve the nearest jj or Git root from the current regular file, falling back to the working directory in special buffers or outside a repository. Search leaves the working directory unchanged. Dashboard searches use the same policy, with the configuration button explicitly searching this config.
 
 CodeDiff is the visual old/new code viewer used by ,jd (current jj change), ,jf (current file against its parent) and ,jm (current work against main). Reviews start inline with the changed-file list hidden. ,b shows or hides the list; ]f/[f navigate files without it. ]c/[c navigate hunks, t switches to side-by-side, gc folds unchanged code, gf opens the real file for inspection or annotations, g? shows help and q closes the diff tab. Repository diffs include everyone's work; they are not an agent attribution mechanism.
-
-In Herdr, Ctrl-a then r opens checkout changes in the full shared Code tab through the local david.code plugin. Ctrl-a e or ,ab returns to the source pane. ,ad switches between files and changes; q closes the diff to files without leaving Code. Buffers, unsaved edits and queued comments survive view changes. ,as asks for a recipient before sending tagged code; ,at chooses the default for questions. Each worktree keeps its own editor and recipient.
-
-The older david.review.toggle action still opens a per-agent split without a shortcut. Its dedicated adapter, lua/config/herdr_review.lua, uses the same diff defaults. In that legacy editor, ,ab / :HerdrReviewReturn and q return to the source pane. Questions and batch comments target the invoking agent; ,at selects another target or accepts a replacement session. No messages are sent just by opening or leaving either review. See [the review design](doc/herdr-review-proposal.md) for deferred checkpoints and agent attribution.
 
 ## Completion
 
 blink.cmp automatically shows command and argument candidates while typing :,
 including file paths for :edit. Tab / Shift-Tab or Up / Down select and preview
 candidates; Ctrl-y accepts, Enter executes the command, and Esc cancels. Nothing
-is preselected. Left / Right still move through the command text; Ctrl-n/p remain
-available to Herdr. Search prompts (/ and ?) do not automatically open the menu;
+is preselected. Left / Right still move through the command text; Use the arrow keys to select candidates. Search prompts (/ and ?) do not automatically open the menu;
 Tab requests completion when needed. Noice displays : in a floating command box
 with inline ghost-text suggestions. Search prompts stay at the bottom.
 
@@ -199,4 +191,4 @@ working directory, explicit-save guards, launch errors, and duplicate-launch
 protection. It uses stub executables at the Ghostty boundary and sends no Apple
 events. It does not verify the native split or graphics display.
 
-Validated with Neovim 0.12.1: actual pinned plugin installs, 28 parsers, Rust blink and CodeDiff native libraries, startup in a background terminal, Ruby symbols, Vue/TypeScript and Lua definitions, Vue/Svelte comments, Rails file navigation, watched reload preserving unsaved edits, and explicit formatting. Actual Shirabe/Nadeshiko checks also pass from outside either project: Ruby/RuboCop, Biome and Herb diagnostics, repository formatting rules, Vue definition navigation, disabled Vue formatting and disabled Herb fixes on save. The dashboard was checked in background terminals: empty startup, all menu keys, real fzf project selection, explicit session behavior, restored status line and direct file startup. All 33 selected Mason packages are installed. Other language tools are configured but have not been checked against real projects. Herdr companion actions are registered and its configuration reloads cleanly. Live pane navigation and sending agent prompts were not exercised.
+Validated with Neovim 0.12.1: actual pinned plugin installs, 28 parsers, Rust blink and CodeDiff native libraries, startup in a background terminal, Ruby symbols, Vue/TypeScript and Lua definitions, Vue/Svelte comments, Rails file navigation, and explicit formatting. Actual Shirabe/Nadeshiko checks also pass from outside either project: Ruby/RuboCop, Biome and Herb diagnostics, repository formatting rules, Vue definition navigation, disabled Vue formatting and disabled Herb fixes on save. The dashboard was checked in background terminals: empty startup, all menu keys, real fzf project selection, explicit session behavior, restored status line and direct file startup. All 33 selected Mason packages are installed. Other language tools are configured but have not been checked against real projects.
