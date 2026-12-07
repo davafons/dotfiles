@@ -41,7 +41,7 @@ Ctrl+G, Alt+M, and claiming by saving as `now` need a saved session in the activ
 
 ### Open the owner
 
-Ctrl+O opens the owner session in the current pane. If that fails and Yuke runs in Herdr, it focuses the Herdr pane that reports that session.
+Ctrl+O opens the owner session in the current pane.
 
 ### Composer row
 
@@ -59,9 +59,7 @@ A task has at most one owner session. A session can own only one task across all
 
 Another session cannot change an owned task's title, status, or notes. It can post messages.
 
-The board and the `list` and `get` reads release a claim automatically only when its owner is closed. They walk each owner session to its native tree root, and treat a session that this process has open as open. The store then reads the root's session lock and the Herdr pane inventory. A claim is released only when the lock is free, Herdr is reachable and shows no live Yuke pane for the session, and both still agree after a grace period. Idle, blocked, unknown, and deleted sessions keep their claims. A released task gets a system message, and its status and notes stay. Outside Herdr nothing is released automatically.
-
-Otherwise a claim stays until its owner releases it, the task is done, or the operator unassigns it.
+The task list and `list` and `get` reads do not change ownership. A claim stays after its session closes until the owner releases it, the task is done, or the operator unassigns it.
 
 Claims coordinate task records. They are not file locks or a source-code sandbox. Agents still need distinct scopes and checkouts where appropriate.
 
@@ -112,10 +110,10 @@ The plugin never posts reviews, comments, merges, or other GitHub writes. It sup
 python3 ~/dotfiles/yuke-rust/scripts/verify.py --source ~/workspace/yuke --binary ~/.local/lib/yuke-rust/bin/yuke
 ```
 
-`tests/test_project_work_store.py` uses disposable databases. It covers progress receipts and replays, stale and foreign changes, linked jj and Git checkouts, nested repositories, version conflicts, atomic claims, one task per session, notes-only edits, messages that keep notes, GitHub links, paging, legacy duplicate assignments, and unknown lock evidence.
+`tests/test_project_work_store.py` uses disposable databases. It covers progress receipts and replays, stale and foreign changes, linked jj and Git checkouts, nested repositories, version conflicts, atomic claims, one task per session, notes-only edits, messages that keep notes, GitHub links, paging, and legacy duplicate assignments.
 
-`tests/tools.test.ts` checks that a claimed task keeps its scope through progress and completion.
+`tests/tools.test.ts` checks that `list` and `get` retain a claim and that progress and completion keep the task scope.
 
-`tests/terminal.py` opens `/work` in a detached terminal, creates a task with Alt+N and Ctrl+S, and sees it in the list. It makes no model request.
+`tests/terminal.py` opens `/work` in a detached terminal, creates a task, claims it, opens the owner session with Ctrl+O, and releases it. It makes no model request.
 
 No test covers the GitHub tabs.

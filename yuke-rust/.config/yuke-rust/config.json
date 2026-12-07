@@ -1,6 +1,5 @@
 {
   "plugins": [
-    "./plugins/navigation",
     "./plugins/solarized-theme",
     "./plugins/vim",
     "./plugins/personal",
@@ -25,7 +24,6 @@
     "./plugins/sessions-reworked",
     "./plugins/search",
     "./plugins/yuke-clarify",
-    "./plugins/herdr",
     "./plugins/run-feedback",
     "./plugins/step-trace",
     "./plugins/peek",

@@ -39,6 +39,14 @@ test("project tasks retain scope through claimed progress and completion", async
   const result = JSON.parse(created.text);
   const task = result;
   assert(typeof task.id === "string");
+  const observer = await host.openSession();
+  const list = await observer.call("project_work", { action: "list" });
+  assert(!list.isError, list.text);
+  const listed = JSON.parse(list.text).tasks.find((row: { id: string }) => row.id === task.id);
+  assertEquals([listed.owner_session, listed.version], [session.id, task.version]);
+  const claimed = await observer.call("project_work", { action: "get", id: task.id });
+  assert(!claimed.isError, claimed.text);
+  assertEquals(JSON.parse(claimed.text).task.owner_session, session.id);
   const progress = await session.call("project_work", {
     action: "progress",
     id: task.id,

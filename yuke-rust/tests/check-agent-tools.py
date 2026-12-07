@@ -16,7 +16,7 @@ import uuid
 
 APP = "yuke-rust"
 WAIT = 20
-SKILLS = {"verify-yuke-profile", "verify-herdr-profile", "verify-neovim-profile", "control-cli", "maintain-verification-skill"}
+SKILLS = {"verify-yuke-profile", "verify-neovim-profile", "control-cli", "maintain-verification-skill"}
 CASES = {
     # case: (role, model, reasoning effort, upstream model)
     "default": ("general", "openai-codex/gpt-6-luna", "medium", "gpt-6-luna"),
@@ -143,7 +143,7 @@ def main():
     (profile / "config.json").write_text('{"plugins":["./agent-tools"]}')
     local_skills = root / "work/.agents/skills"
     local_skills.mkdir(parents=True)
-    for name in ("verify-yuke-profile", "verify-herdr-profile", "verify-neovim-profile"):
+    for name in ("verify-yuke-profile", "verify-neovim-profile"):
         (local_skills / name).symlink_to(project / ".agents/skills" / name)
     global_skills = root / "home/.agents/skills"
     global_skills.mkdir(parents=True)

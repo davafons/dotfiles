@@ -7,9 +7,6 @@
       "entry": "src/index.ts",
       "provides": [
         "composer-vim"
-      ],
-      "uses": [
-        "personal-navigation"
       ]
     }
   }

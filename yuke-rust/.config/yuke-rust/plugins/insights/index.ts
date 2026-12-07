@@ -251,13 +251,10 @@ export function apply(ctx: PluginContext): undefined {
       label: (row) => row.title,
       detail: (row) => `${row.root} · ${row.messages} responses`,
       onChoose: (row) => {
-        void ctx
-          .get("personal-navigation")
-          .openSession(row.id)
-          .then(
-            () => dialog.close(),
-            (error: unknown) => ctx.notify("error", String(error)),
-          );
+        void chat.show(row.id).then(
+          () => dialog.close(),
+          (error: unknown) => ctx.notify("error", String(error)),
+        );
       },
       onCancel: () => dialog.close(),
     });

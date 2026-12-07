@@ -1,13 +1,6 @@
 #!/usr/bin/env python3
 """Check shared tasks, legacy record preservation, concurrent edits, and privacy."""
 import json
-import fcntl
-import contextlib
-import socketserver
-import threading
-import time
-import os
-from unittest.mock import patch
 from pathlib import Path
 import subprocess
 import sqlite3
@@ -28,24 +21,6 @@ class WorkStoreTest(unittest.TestCase):
         self.other = self.root / "other"
         self.other.mkdir()
         self.database = self.root / "private/work.sqlite3"
-
-    @contextlib.contextmanager
-    def inventory(self, panes=None):
-        class Handler(socketserver.StreamRequestHandler):
-            def handle(self):
-                request = json.loads(self.rfile.readline())
-                self.wfile.write((json.dumps({"id": request["id"], "result": {"type": "pane_list", "panes": panes or []}}) + "\n").encode())
-        with tempfile.TemporaryDirectory(prefix="wi-", dir="/tmp") as directory:
-            path = str(Path(directory) / "inventory.sock")
-            with socketserver.ThreadingUnixStreamServer(path, Handler) as server:
-                worker = threading.Thread(target=server.serve_forever, daemon=True)
-                worker.start()
-                try:
-                    with patch.dict(os.environ, {"HERDR_ENV": "1", "HERDR_SOCKET_PATH": path}):
-                        yield
-                finally:
-                    server.shutdown()
-                    worker.join(timeout=2)
 
     def command(self, action, root=None, session="source", **args):
         args.setdefault("api_version", 2)
@@ -329,24 +304,6 @@ class WorkStoreTest(unittest.TestCase):
         self.rejected("notes", session="editor", id=legacy["id"], version=3, notes="Foreign overwrite")
         self.run_store("notes", session="worker", id=legacy["id"], version=3, notes="- Existing facts.\n\n- More readable notes.")
         self.assertEqual(self.run_store("get", id=legacy["id"])["task"]["owner_session"], "worker")
-
-    def test_unknown_lock_evidence_never_clears_assignments(self):
-        data = self.root / "missing-data"
-        owner = "3" * 32
-        with patch.dict(os.environ, {"XDG_DATA_HOME": str(data), "YUKE_APPNAME": "yuke", "HERDR_ENV": "0"}):
-            task = self.run_store("task", session=owner, title="Unknown presence", status="now", notes="")
-            self.assertEqual(self.run_store("presence", roots={owner: owner})["states"][owner], "unknown")
-            app = data / "yuke"
-            locks = app / "sessions.jsonl.owners"
-            locks.mkdir(parents=True)
-            (app / "sessions.jsonl").touch()
-            self.assertEqual(self.run_store("presence", roots={owner: owner})["states"][owner], "unknown")
-            target = self.root / "foreign.lock"
-            target.touch()
-            (locks / (owner + ".lock")).symlink_to(target)
-            self.assertEqual(self.run_store("presence", roots={owner: owner})["states"][owner], "unknown")
-            self.assertEqual(self.run_store("get", id=task["id"])["task"]["owner_session"], owner)
-            self.rejected("presence", roots={owner: "../../other"})
 
     def test_session_has_one_assignment_across_all_projects_and_write_paths(self):
         first = self.run_store("task", session="one-session", title="First assignment", status="now", notes="Keep")

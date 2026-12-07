@@ -5,7 +5,6 @@ import type { SessionRow } from "yuke:protocol";
 import { Transcript } from "yuke:transcript";
 import { Picker, stack, TextView } from "yuke:tui";
 import { command, focusedEditor } from "../../lib.ts";
-import type {} from "../../navigation.ts";
 import { markdown } from "../../views.ts";
 
 interface Result {
@@ -58,25 +57,26 @@ export function apply(ctx: PluginContext): undefined {
       let previewText = "Choose a result.";
       const preview = new TextView({ document: markdown("search-preview", previewText) });
       const show = async (item: Result): Promise<void> => {
-        const navigation = ctx.get("personal-navigation");
-        if (item.kind === "session" || item.kind === "chat") {
-          await navigation.openSession(item.session_id);
-          if (item.kind === "chat") {
-            const active = tui.panes.activePane;
-            const view = tui.widgets
-              .list()
-              .find(
-                (mount) =>
-                  mount.pane === active && mount.widget instanceof TextView && mount.widget.role === "transcript",
-              )?.widget;
-            if (view instanceof TextView) {
-              const entry = view.document.items.find((entry) => entry.id === String(item.message_id));
-              const section = entry?.sections[0];
-              if (entry !== undefined && section !== undefined)
-                view.ensureVisible({ item: entry.id, section: section.id, offset: 0 });
-            }
+        if (item.kind === "file" || item.kind === "text") {
+          tui.focus(preview);
+          return;
+        }
+        await ctx.get("chat").show(item.session_id);
+        if (item.kind === "chat") {
+          const active = tui.panes.activePane;
+          const view = tui.widgets
+            .list()
+            .find(
+              (mount) =>
+                mount.pane === active && mount.widget instanceof TextView && mount.widget.role === "transcript",
+            )?.widget;
+          if (view instanceof TextView) {
+            const entry = view.document.items.find((entry) => entry.id === String(item.message_id));
+            const section = entry?.sections[0];
+            if (entry !== undefined && section !== undefined)
+              view.ensureVisible({ item: entry.id, section: section.id, offset: 0 });
           }
-        } else await navigation.openFile(`${cwd}/${item.path}`, item.line || 1);
+        }
         dialog.close();
       };
       const failed = (error: unknown): void => {

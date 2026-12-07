@@ -1,7 +1,6 @@
 import type { PluginContext } from "yuke:plugins";
 import type { KeyEvent, PlacedWidget, TextPosition, Tui } from "yuke:tui";
 import { graphemes, measure, strokeOf, TextEditor, type TextView } from "yuke:tui";
-import { fileReferenceAt } from "../../herdr/file-locations.js";
 import type { Registers } from "./registers.ts";
 import { firstNonblank, lineEnd, lineStart, Navigation } from "./text.ts";
 
@@ -411,19 +410,6 @@ export class TranscriptEditor {
         this.cancel();
         return true;
       }
-    }
-    if (motion === "gf") {
-      const section = this.view.document.items
-        .find((item) => item.id === origin.item)
-        ?.sections.find((section) => section.id === origin.section);
-      const ref = section === undefined ? null : fileReferenceAt(section.text, origin.offset);
-      if (ref !== null)
-        void this.ctx
-          .get("personal-navigation")
-          .openFile(ref.path, ref.line, ref.column)
-          .catch((error: unknown) => this.ctx.notify("warn", String(error)));
-      this.cancel();
-      return true;
     }
     if (motion === "gy") {
       this.visualCopy(true);

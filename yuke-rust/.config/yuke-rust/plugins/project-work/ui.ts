@@ -3,7 +3,6 @@ import type { PluginContext } from "yuke:plugins";
 import { Picker, stack, TextEditor, TextView, type Tui } from "yuke:tui";
 import { command, currentSession } from "../../lib.ts";
 import { markdown } from "../../views.ts";
-import { owners } from "./presence.ts";
 
 type Status = "now" | "later" | "blocked" | "review" | "done";
 interface Task {
@@ -157,27 +156,11 @@ export function install(
       busy = true;
       try {
         if (tab === "tasks") {
-          let result = await request<{ tasks: Task[]; total: number }>(
+          const result = await request<{ tasks: Task[]; total: number }>(
             { action: "list", offset, include_done: includeDone },
             cwd,
             dialog.signal,
           );
-          if (result.tasks.some((task) => task.owner_session !== "")) {
-            const presence = await request<{ released: string[] }>(
-              {
-                action: "presence",
-                ...(await owners(
-                  ctx.get("sessions"),
-                  result.tasks.map((task) => task.owner_session),
-                  dialog.signal,
-                )),
-              },
-              cwd,
-              dialog.signal,
-            );
-            if (presence.released.length > 0)
-              result = await request({ action: "list", offset, include_done: includeDone }, cwd, dialog.signal);
-          }
           total = result.total;
           if (!dialog.signal.aborted) picker.setItems(result.tasks.map((task) => ({ key: task.id, task })));
         } else {
@@ -427,8 +410,8 @@ export function install(
           run: () => {
             if (current !== undefined)
               void ctx
-                .get("personal-navigation")
-                .openSession(current.owner_session)
+                .get("chat")
+                .show(current.owner_session)
                 .then(() => dialog.close())
                 .catch(failed);
           },

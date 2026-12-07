@@ -2,7 +2,6 @@ import type { PluginContext } from "yuke:plugins";
 import type { SessionRow } from "yuke:protocol";
 import { Picker, TextView } from "yuke:tui";
 import { command } from "../../lib.ts";
-import type {} from "../../navigation.ts";
 import { markdown } from "../../views.ts";
 
 /** Browse sessions by workspace or across workspaces. Opening checks the native owner again. */
@@ -25,8 +24,8 @@ export function apply(ctx: PluginContext): undefined {
       detail: (row) => `${row.model.provider}/${row.model.model} · ${row.folder}`,
       onChoose: (row) => {
         void ctx
-          .get("personal-navigation")
-          .openSession(row.sessionId)
+          .get("chat")
+          .show(row.sessionId)
           .then(
             () => dialog.close(),
             (error: unknown) => ctx.notify("error", String(error)),

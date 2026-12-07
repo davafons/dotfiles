@@ -150,6 +150,5 @@ Use motions, counts, `v`, `V`, and `y` in the transcript.
 `J` and `K` move between sections.
 Search uses `Alt+/`, `?`, `n`, `N`, `*`, `#`, `g*`, and `g#`.
 Local marks retain source positions through wrapping and resize.
-`gf` opens a file reference through the Herdr Code bridge.
 `Tab` returns to the composer and restores the transcript caret on the next visit.
 Transcript operations preserve the worker's live session.

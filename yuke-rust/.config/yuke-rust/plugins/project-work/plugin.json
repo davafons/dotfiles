@@ -5,8 +5,7 @@
       "entry": "index.ts",
       "uses": [
         "chat",
-        "personal-commands",
-        "personal-navigation"
+        "personal-commands"
       ]
     }
   }

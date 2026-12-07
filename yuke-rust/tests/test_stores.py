@@ -1,13 +1,8 @@
-"""Check retained inbox drafts, delivery claims, and conservative task ownership."""
-import contextlib
-import fcntl
+"""Check retained inbox drafts and delivery claims."""
 import importlib.util
-import json
-import os
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
 
 HELPERS = Path(__file__).resolve().parents[1] / '.config/yuke-rust/helpers'
 
@@ -18,7 +13,6 @@ def load(name):
     return module
 
 inbox = load('yuke-clarify-store')
-work = load('project-work-store')
 
 class Stores(unittest.TestCase):
     def test_pending_adoption_retains_drafts_and_delivery_requires_the_claim(self):
@@ -54,22 +48,6 @@ class Stores(unittest.TestCase):
                 inbox.operate(database, 'claim_batch', dict(id=record['id']))
             claimed = inbox.operate(database, 'claim_batch', dict(id=record['id'], allow_unanswered=True))
             self.assertEqual(claimed['answers'], {'scope': {'answers': []}})
-
-    def test_native_session_locks_distinguish_open_closed_and_legacy_unknown(self):
-        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {'XDG_DATA_HOME': directory, 'YUKE_APPNAME': 'yuke-rust'}):
-            base = Path(directory) / 'yuke-rust'
-            lock = base / 'sessions' / ('1' * 32) / 'lock'
-            lock.parent.mkdir(parents=True)
-            (base / 'sessions.jsonl').touch()
-            with lock.open('w') as owner:
-                fcntl.flock(owner.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-                with contextlib.ExitStack() as guards:
-                    self.assertEqual(work.tree_presence('11111111-1111-1111-1111-111111111111', guards), 'open')
-                fcntl.flock(owner.fileno(), fcntl.LOCK_UN)
-                with contextlib.ExitStack() as guards:
-                    self.assertEqual(work.tree_presence('1' * 32, guards), 'closed')
-            with contextlib.ExitStack() as guards:
-                self.assertEqual(work.tree_presence('2' * 32, guards), 'unknown')
 
 if __name__ == '__main__':
     unittest.main()

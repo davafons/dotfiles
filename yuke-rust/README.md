@@ -49,14 +49,13 @@ Update it with `git pull --ff-only && bin/install --stop-running`, then start it
 
 ## Plugins
 
-`config.json` loads 26 local plugins through public APIs, and the upstream `btw` plugin as a Git plugin pinned in `plugins.lock`.
+`config.json` loads 24 local plugins through public APIs, and the upstream `btw` plugin as a Git plugin pinned in `plugins.lock`.
 The Vim and subagent implementations are upstream `lostcoords/yuke-plugins` plus a personal delta. btw is pinned to upstream main `a6106be`, which follows the plugin API of yuke 0.1.1. `SHARED-PLUGIN-COMPARISON.md` lists that delta and why titles and mailbox are not loaded.
 Commands registered through `lib.ts` show as `/word` completions.
 After linking a profile with a changed `plugins.lock`, run `yuke plugin sync --locked` before `/reload`.
 
 | Plugin | Behavior |
 | --- | --- |
-| navigation | Session navigation, owner-pane fallback, file opening through Herdr Code |
 | solarized-theme | Dark and light colors, true color and 256-color terminals |
 | vim | Composer motions, operators, objects, history, registers, transcript motions, selection, search, marks, and raw copy |
 | personal | Prompt, slash-command dispatch, pending Vim command handling |
@@ -75,7 +74,6 @@ After linking a profile with a changed `plugins.lock`, run `yuke plugin sync --l
 | sessions-reworked | Workspace and global session picker, pagination, deletion, owner navigation |
 | search | Chat and file search, SQLite FTS, previews, filters, source anchors |
 | yuke-clarify | Nonblocking questions, retained drafts, single and batch answers, review, dismissal and adoption |
-| herdr | Framed Unix transport, pane state, owner focus, Code file references |
 | run-feedback | Cached live phases, reasoning and tool timing, output speed |
 | step-trace | Optional metadata-only tool and event-loop diagnostics, off by default |
 | peek | Frozen, bounded observer snapshot, separate tool-free requests and cancellation |
