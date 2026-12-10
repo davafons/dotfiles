@@ -59,9 +59,10 @@
       "commit": "7fbda382ce748e1cd76080b1e9e20a91fddb8726"
     },
     {
-      "git": "https://github.com/xyaman/dotfiles",
+      "git": "https://github.com/davafons/xyaman-dotfiles",
       "folder": "yuke/.config/yuke/plugins/usage",
-      "commit": "7fbda382ce748e1cd76080b1e9e20a91fddb8726"
+      "ref": "yuke-codex-credit-balance",
+      "commit": "d114272d4fecc4218ba57022c6aa216f747352e5"
     },
     {
       "git": "https://github.com/xyaman/dotfiles",

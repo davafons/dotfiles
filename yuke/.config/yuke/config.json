@@ -48,8 +48,9 @@
       "ref": "main"
     },
     {
-      "git": "https://github.com/xyaman/dotfiles",
-      "folder": "yuke/.config/yuke/plugins/usage"
+      "git": "https://github.com/davafons/xyaman-dotfiles",
+      "folder": "yuke/.config/yuke/plugins/usage",
+      "ref": "yuke-codex-credit-balance"
     },
     "./plugins/dashboard",
     "./plugins/shell",
