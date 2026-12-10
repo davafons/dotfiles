@@ -60,6 +60,11 @@
     },
     {
       "git": "https://github.com/xyaman/dotfiles",
+      "folder": "yuke/.config/yuke/plugins/usage",
+      "commit": "7fbda382ce748e1cd76080b1e9e20a91fddb8726"
+    },
+    {
+      "git": "https://github.com/xyaman/dotfiles",
       "folder": "yuke/.config/yuke/plugins/web",
       "commit": "7fbda382ce748e1cd76080b1e9e20a91fddb8726"
     }

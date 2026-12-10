@@ -47,7 +47,10 @@
       "folder": "plugins/rex",
       "ref": "main"
     },
-    "./plugins/usage",
+    {
+      "git": "https://github.com/xyaman/dotfiles",
+      "folder": "yuke/.config/yuke/plugins/usage"
+    },
     "./plugins/dashboard",
     "./plugins/shell",
     {"git":"git@github.com:lostcoords/vostro.git","folder":"yuke"},
