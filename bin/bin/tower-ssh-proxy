@@ -12,7 +12,7 @@ import urllib.request
 from urllib.parse import urlsplit
 
 
-LAN = "192.168.3.249"
+LAN = "192.168.0.249"
 TAILNET = "tower.tail5c9dbf.ts.net"
 WAIT_SECONDS = 90
 
