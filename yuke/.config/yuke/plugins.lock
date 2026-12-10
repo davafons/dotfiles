@@ -1,22 +1,27 @@
 {
   "plugins": [
     {
+      "git": "git@github.com:lostcoords/vostro.git",
+      "folder": "yuke",
+      "commit": "6196a45a0b21f92cb2cb3753babc9757a7effb87"
+    },
+    {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/btw",
-      "ref": "5e456c3b623e65720909d9bd3534a88096ed8800",
-      "commit": "5e456c3b623e65720909d9bd3534a88096ed8800"
+      "ref": "main",
+      "commit": "9b3620bfed73b5626af73b351253aed47602f8ff"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/mailbox",
-      "ref": "5e456c3b623e65720909d9bd3534a88096ed8800",
-      "commit": "5e456c3b623e65720909d9bd3534a88096ed8800"
+      "ref": "main",
+      "commit": "9b3620bfed73b5626af73b351253aed47602f8ff"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/rex",
-      "ref": "davafons/rex",
-      "commit": "49d10c41840d43e9f4a079ea79c9f5dce7c1703b"
+      "ref": "main",
+      "commit": "9b3620bfed73b5626af73b351253aed47602f8ff"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
@@ -27,14 +32,14 @@
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/subagents",
-      "ref": "5e456c3b623e65720909d9bd3534a88096ed8800",
-      "commit": "5e456c3b623e65720909d9bd3534a88096ed8800"
+      "ref": "main",
+      "commit": "9b3620bfed73b5626af73b351253aed47602f8ff"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/titles",
-      "ref": "5e456c3b623e65720909d9bd3534a88096ed8800",
-      "commit": "5e456c3b623e65720909d9bd3534a88096ed8800"
+      "ref": "main",
+      "commit": "9b3620bfed73b5626af73b351253aed47602f8ff"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
@@ -50,8 +55,13 @@
     },
     {
       "git": "https://github.com/xyaman/dotfiles",
+      "folder": "yuke/.config/yuke/plugins/handoff",
+      "commit": "7fbda382ce748e1cd76080b1e9e20a91fddb8726"
+    },
+    {
+      "git": "https://github.com/xyaman/dotfiles",
       "folder": "yuke/.config/yuke/plugins/web",
-      "commit": "5d6e339bfa078fdcd19e19818e40cb213e9fef77"
+      "commit": "7fbda382ce748e1cd76080b1e9e20a91fddb8726"
     }
   ]
 }

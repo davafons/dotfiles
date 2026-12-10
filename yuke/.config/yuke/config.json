@@ -9,22 +9,22 @@
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/btw",
-      "ref": "5e456c3b623e65720909d9bd3534a88096ed8800"
+      "ref": "main"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/subagents",
-      "ref": "5e456c3b623e65720909d9bd3534a88096ed8800"
+      "ref": "main"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/titles",
-      "ref": "5e456c3b623e65720909d9bd3534a88096ed8800"
+      "ref": "main"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/mailbox",
-      "ref": "5e456c3b623e65720909d9bd3534a88096ed8800"
+      "ref": "main"
     },
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
@@ -45,10 +45,12 @@
     {
       "git": "https://github.com/lostcoords/yuke-plugins",
       "folder": "plugins/rex",
-      "ref": "davafons/rex"
+      "ref": "main"
     },
     "./plugins/usage",
     "./plugins/dashboard",
-    "./plugins/shell"
+    "./plugins/shell",
+    {"git":"git@github.com:lostcoords/vostro.git","folder":"yuke"},
+    {"git":"https://github.com/xyaman/dotfiles","folder":"yuke/.config/yuke/plugins/handoff"}
   ]
 }
