@@ -106,6 +106,23 @@
       "id": "openai-codex",
       "models": [
         {
+          "id": "gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
+          "limits": {
+            "contextWindow": 272000
+          },
+          "reasoningLevels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "flags": {
+            "canDisableReasoning": false
+          }
+        },
+        {
           "id": "gpt-6.2-sol",
           "name": "GPT-6.2 Sol",
           "limits": {
