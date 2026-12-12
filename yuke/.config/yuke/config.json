@@ -1,4 +1,7 @@
 {
+  "bundled": {
+    "compaction": { "maxContextTokens": 400000 }
+  },
   "plugins": [
     "./plugins/profile-prompt",
     {

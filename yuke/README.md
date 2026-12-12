@@ -26,6 +26,14 @@ source stack at `davafons/local` in `~/workspace/yuke`.
 Logins and sessions are in `~/.local/share/yuke`. The separate `yuke-rust`
 profile and its sessions are in their existing folders.
 
+## Context size
+
+`config.json` sets `bundled.compaction.maxContextTokens` to 400,000. The
+Claude bridge models have a 1M window, and without the limit yuke compacts
+only near 900,000 tokens. Each call reads the whole context again, so a
+smaller context costs less on every call. The option needs a yuke build with
+`maxContextTokens` (lostcoords/yuke `main` after December 12, 2026).
+
 ## Historical port tracker
 
 This records the migration to the November local build before 0.5.0.
