@@ -1,7 +1,10 @@
 {
   "env": {
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
   },
+  "disableClaudeAiConnectors": true,
+  "syncClaudeAiSkills": false,
   "attribution": {
     "commit": "",
     "pr": "",
@@ -49,10 +52,10 @@
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high",
-      "autoCompactWindow": 400000
+      "autoCompactWindow": 200000
     },
     "claude-fable-5-2": {
-      "autoCompactWindow": 600000
+      "autoCompactWindow": 300000
     }
   },
   "voice": {

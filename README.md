@@ -65,6 +65,30 @@ python3 -B -m unittest -v bin/tests/test_tower_ssh_proxy.py
 ssh tower-wake hostname
 ```
 
+## Agent instructions and cost
+
+[`agents/.agents/AGENTS.md`](agents/.agents/AGENTS.md) is the one set of rules
+every agent loads: `~/.agents/AGENTS.md`, `~/.claude/CLAUDE.md` and
+`~/.codex/AGENTS.md` all link to it, and Yuke reads `~/.agents/AGENTS.md`. Every
+session pays for it on every call, so it holds only what applies to all work.
+Guidance that only some tasks need goes in a skill under
+`agents/.agents/personal/skills`, listed in `bin/bin/agent-skills`, such as the
+jj workflow in `version-control`.
+
+Claude's [settings](claude/.claude/settings.json) keep the startup context
+small: claude.ai connectors and synced claude.ai skills are off, subagents
+without an explicit model run on Sonnet, and Opus compacts at 200k tokens.
+To use the connectors in one project, set `"disableClaudeAiConnectors": false`
+in its `.claude/settings.local.json`.
+
+`agent-usage` shows where Claude Code's tokens go, by day, project, model,
+main session or subagent, context size and session, priced at API list prices:
+
+```sh
+agent-usage --days 3
+agent-usage --since 2026-12-09 --by project,session --top 10
+```
+
 ## Verify configuration behavior
 
 Project-local [Yuke](.agents/skills/verify-yuke-profile/SKILL.md)
