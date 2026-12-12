@@ -1,4 +1,0 @@
-interface:
-  display_name: "Browser"
-  short_description: "Research or use the configured browser safely"
-  default_prompt: "Use $browser to research, navigate, or debug a website safely."

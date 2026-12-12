@@ -22,9 +22,6 @@ Neovim is tracked directly in `nvim/.config/nvim`; no submodule setup is needed.
 Its [configuration guide](nvim/.config/nvim/README.md) covers shortcuts and checks.
 After initializing the colocated repository, use `jj` for version-control operations.
 
-The [Karakeep MCP setup](bin/KARAKEEP.md) covers credentials and registration
-with Claude Code and Codex on the Mac and Tower.
-
 `make` defaults `PROFILE` to the current hostname for compatibility. Specify
 `PROFILE` explicitly on a new machine.
 
@@ -65,39 +62,18 @@ python3 -B -m unittest -v bin/tests/test_tower_ssh_proxy.py
 ssh tower-wake hostname
 ```
 
-## Agent instructions and cost
+## Agent configuration
 
-[`agents/.agents/AGENTS.md`](agents/.agents/AGENTS.md) is the one set of rules
-every agent loads: `~/.agents/AGENTS.md`, `~/.claude/CLAUDE.md` and
-`~/.codex/AGENTS.md` all link to it, and Yuke reads `~/.agents/AGENTS.md`. Every
-session pays for it on every call, so it holds only what applies to all work.
-Guidance that only some tasks need goes in a skill under
-`agents/.agents/personal/skills`, listed in `bin/bin/agent-skills`, such as the
-jj workflow in `version-control`.
-
-Claude's [settings](claude/.claude/settings.json) keep the startup context
-small: claude.ai connectors and synced claude.ai skills are off, subagents
-without an explicit model run on Sonnet, and Opus compacts at 200k tokens.
-To use the connectors in one project, set `"disableClaudeAiConnectors": false`
-in its `.claude/settings.local.json`.
-
-`agent-usage` shows where Claude Code's tokens go, by day, project, model,
-main session or subagent, context size and session, priced at API list prices:
-
-```sh
-agent-usage --days 3
-agent-usage --since 2026-12-09 --by project,session --top 10
-```
+Agent rules, skills, harness settings (Claude Code, Codex, Yuke) and agent
+tools live in [agentfiles](https://github.com/davafons/agentfiles), installed
+the same way with the same profile names. Install both on a new machine.
 
 ## Verify configuration behavior
 
-Project-local [Yuke](.agents/skills/verify-yuke-profile/SKILL.md)
-and [Neovim](.agents/skills/verify-neovim-profile/SKILL.md) verification skills map
-user-facing features to the existing isolated drivers. Follow their Doctor and
-Drive instructions. Keep evidence after teardown and do not reload or automate
-your active desktop session as part of a check. The
-[davstack guide](agents/.agents/davstack/README.md) lists the reusable control
-and verification-maintenance workflows.
+The project-local [Neovim](.agents/skills/verify-neovim-profile/SKILL.md)
+verification skill maps user-facing features to the existing isolated drivers.
+Follow its Doctor and Drive instructions. Keep evidence after teardown and do
+not reload or automate your active desktop session as part of a check.
 
 ## Formatting and linting
 

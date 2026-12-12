@@ -59,7 +59,7 @@ installation solely for editor tools.
 
 | Configuration | Purpose |
 | --- | --- |
-| `biome.json` | Two-space JS/TS/JSON formatting, recommended lint rules, terminal-control regex exception for Yuke plugins, Git-ignore awareness, no automatic assists |
+| `biome.json` | Two-space JS/TS/JSON formatting, recommended lint rules, Git-ignore awareness, no automatic assists |
 | `.prettierrc.json` | Two-space indentation, width 99, preserve prose wrapping |
 | `.markdownlint.jsonc` | Standard Markdown rules without hard prose line limits, HTML restrictions, or mandatory opening headings |
 | `.yamllint` | Relaxed YAML style with duplicate-key and syntax checks |

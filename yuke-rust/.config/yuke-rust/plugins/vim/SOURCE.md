@@ -1,3 +1,0 @@
-The base composer, registers, and text motions are from lostcoords/yuke-plugins at a6106be.
-Local changes add the composer-vim mode service, transcript navigation, and Tab between transcript and composer.
-Upstream main lacks these; they live on the unmerged davafons/vim-transcript branch (04f776f), which predates the current plugin API.

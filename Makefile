@@ -14,7 +14,7 @@ endif
 
 PACKAGES ?= $(PROFILE_PACKAGES)
 
-.PHONY: all help bootstrap install uninstall plan status doctor check skills-sync upgrade-skills tools-status list list-profiles check-stow check-profile install-packages install-packages-non-aur install-packages-aur list-installed
+.PHONY: all help bootstrap install uninstall plan status doctor check list list-profiles check-stow check-profile install-packages install-packages-non-aur install-packages-aur list-installed
 
 # Default target
 all: help
@@ -28,15 +28,12 @@ help:
 	@echo ""
 	@printf "\e[33mDotfiles Targets:\e[0m\n"
 	@printf "  \e[32mplan\e[0m                Preview Stow changes for a profile\n"
-	@printf "  \e[32mbootstrap\e[0m           Install dotfiles and provider skills, then verify\n"
+	@printf "  \e[32mbootstrap\e[0m           Install dotfiles, then verify\n"
 	@printf "  \e[32minstall\e[0m             Install the selected profile\n"
 	@printf "  \e[32muninstall\e[0m           Uninstall the selected profile\n"
 	@printf "  \e[32mstatus\e[0m              Alias for plan\n"
-	@printf "  \e[32mdoctor\e[0m              Check profile packages, agent skills and harness config\n"
-	@printf "  \e[32mcheck\e[0m               Run lightweight skill, shell, and wrapper tests\n"
-	@printf "  \e[32mskills-sync\e[0m         Refresh externally managed provider skills\n"
-	@printf "  \e[32mupgrade-skills\e[0m      Refresh skills embedded in installed provider CLIs\n"
-	@printf "  \e[32mtools-status\e[0m        Show agent-facing CLI versions\n"
+	@printf "  \e[32mdoctor\e[0m              Check profile packages\n"
+	@printf "  \e[32mcheck\e[0m               Run the shell checks and the tests\n"
 	@printf "  \e[32mlist\e[0m                List available dotfiles packages\n"
 	@printf "  \e[32mlist-profiles\e[0m       List named profile manifests\n"
 	@echo ""
@@ -61,10 +58,6 @@ plan: check-stow check-profile
 	done
 
 bootstrap: install
-	@case " $(PACKAGES) " in \
-		*" agents "*) $(MAKE) skills-sync PROFILE="$(PROFILE)" ;; \
-		*) echo "Profile '$(PROFILE)' does not install personal agent skills; skipping provider skill sync." ;; \
-	esac
 	@$(MAKE) check PROFILE="$(PROFILE)"
 	@$(MAKE) doctor PROFILE="$(PROFILE)"
 
@@ -75,12 +68,6 @@ install: check-stow check-profile
 		echo "Installing $$package..."; \
 		$(STOW) $(STOW_FLAGS) -R -v -d "$(DOTFILES_DIR)" -t "$(HOME)" "$$package"; \
 	done
-	@case " $(PACKAGES) " in \
-		*" agents "*) "$(DOTFILES_DIR)/bin/bin/agent-skills" link ;; \
-	esac
-	@case " $(PACKAGES) " in \
-		*" yuke-rust "*) python3 -B "$(DOTFILES_DIR)/yuke-rust/scripts/setup-state.py" ;; \
-	esac
 	@echo "Installation complete!"
 
 uninstall: check-stow check-profile
@@ -99,23 +86,9 @@ doctor: check-stow check-profile
 		test -d "$(DOTFILES_DIR)/$$package" || { echo "Missing package: $$package" >&2; exit 1; }; \
 	done
 	@echo "Profile '$(PROFILE)' is valid. Run 'make plan PROFILE=$(PROFILE)' to check its Stow links."
-	@case " $(PACKAGES) " in \
-		*" agents "*) "$(DOTFILES_DIR)/bin/bin/agent-skills" check && "$(DOTFILES_DIR)/bin/bin/agent-doctor" ;; \
-	esac
 
 check:
-	@shellcheck "$(DOTFILES_DIR)/bin/bin/karakeep-mcp" "$(DOTFILES_DIR)/bin/bin/posthog-mcp" "$(DOTFILES_DIR)/bin/bin/gsc-mcp" "$(DOTFILES_DIR)/bin/bin/bing-webmaster-mcp"
-	@shellcheck "$(DOTFILES_DIR)/bin/bin/playwright-cli" "$(DOTFILES_DIR)/bin/bin/agent-skills" "$(DOTFILES_DIR)/bin/bin/codex-mcp-grafana" "$(DOTFILES_DIR)/agents/.agents/davstack/skills/show-me-your-work/scripts/log.sh"
-	@python3 -B -m unittest -v bin/tests/test_playwright_focus.py bin/tests/test_agent_skills.py bin/tests/test_davstack_sync.py bin/tests/test_publish_hygiene.py bin/tests/test_decision_log.py bin/tests/test_tower_ssh_proxy.py bin/tests/test_agent_doctor.py bin/tests/test_agent_usage.py
-
-skills-sync:
-	@"$(DOTFILES_DIR)/bin/bin/agent-skills" sync
-
-upgrade-skills: skills-sync
-	@echo "Provider skills now match the currently installed CLIs. Binary upgrades remain provider-specific."
-
-tools-status:
-	@"$(DOTFILES_DIR)/bin/bin/agent-skills" status
+	@python3 -B -m unittest -v bin/tests/test_publish_hygiene.py bin/tests/test_tower_ssh_proxy.py
 
 list:
 	@echo "Available packages:"

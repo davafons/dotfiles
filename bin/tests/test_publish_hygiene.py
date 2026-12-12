@@ -23,19 +23,16 @@ class PublishHygiene(unittest.TestCase):
     @unittest.skipUnless(shutil.which("git"), "Git is required for ignore checks")
     def test_credentials_and_generated_files_are_ignored(self):
         ignored = [
-            "yuke-rust/.config/yuke-rust/monid.key",
-            "yuke-rust/.config/yuke-rust/tsconfig.json",
-            "yuke-rust/.config/yuke-rust/.env",
-            "yuke-rust/.config/yuke-rust/.env.local",
+            "shell/.bashrc.d/secrets.local.sh",
+            "nvim/nvim.log",
             "gh/.config/gh/hosts.yml",
             "ssh/.ssh/id_ed25519",
             "git-work/.gitconfig.local",
-            "hermes/config.local.yaml",
+            "packages/.env",
             "bin/tests/__pycache__/fixture.pyc",
             "fxwald1le1.tmp",
         ]
-        visible = ["yuke-rust/.config/yuke-rust/.env.example", "yuke-rust/.config/yuke-rust/config.json",
-                   "yuke-rust/.config/yuke-rust/providers.json"]
+        visible = ["shell/.bashrc", "nvim/.config/nvim/init.lua", "packages/.env.example"]
         with tempfile.TemporaryDirectory(prefix="dotfiles-ignore-tests-") as directory:
             checkout = Path(directory)
             self.assertFalse((checkout / ".jj").exists())
@@ -68,38 +65,6 @@ class PublishHygiene(unittest.TestCase):
             self.assertFalse((installed / ".git").exists())
             self.assertFalse((Path(home) / "nvim.log").exists())
             self.assertFalse((Path(home) / ".ruby-lsp").exists())
-
-    @unittest.skipUnless(shutil.which("stow"), "GNU Stow is required")
-    def test_yuke_rust_stow_plan_links_only_the_profile(self):
-        with tempfile.TemporaryDirectory(prefix="dotfiles-stow-tests-") as home:
-            result = subprocess.run(
-                ["stow", "--no-folding", "-n", "-v", "-d", str(ROOT), "-t", home, "yuke-rust"],
-                capture_output=True, text=True, check=True,
-            )
-            output = result.stdout + result.stderr
-            self.assertIn("LINK: .config/yuke-rust/config.json =>", output)
-            self.assertIn("LINK: .config/yuke-rust/providers.json =>", output)
-            self.assertIn("LINK: .config/yuke-rust/plugins/vim/plugin.json =>", output)
-            for private in ("tests/", "scripts/", "state/", "skills/", "docs/", "biome.json"):
-                self.assertNotIn(f"LINK: {private}", output)
-            self.assertNotIn("__pycache__", output)
-            for document in (ROOT / "yuke-rust").glob("*.md"):
-                self.assertNotIn(f"LINK: {document.name} =>", output)
-            self.assertEqual(list(Path(home).iterdir()), [])
-
-    @unittest.skipUnless(shutil.which("stow"), "GNU Stow is required")
-    def test_yuke_stow_plan_links_only_the_profile(self):
-        with tempfile.TemporaryDirectory(prefix="dotfiles-stow-tests-") as home:
-            result = subprocess.run(
-                ["stow", "--no-folding", "-n", "-v", "-d", str(ROOT), "-t", home, "yuke"],
-                capture_output=True, text=True, check=True,
-            )
-            output = result.stdout + result.stderr
-            for name in ("config.json", "providers.json", "plugins.lock", "SYSTEM.md"):
-                self.assertIn(f"LINK: .config/yuke/{name} =>", output)
-            for name in ("README.md", ".config/yuke/auth.json", ".config/yuke/tsconfig.json"):
-                self.assertNotIn(f"LINK: {name} =>", output)
-            self.assertEqual(list(Path(home).iterdir()), [])
 
 
 if __name__ == "__main__":

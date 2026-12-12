@@ -1,4 +1,0 @@
-{
-  "name": "profile-prompt",
-  "extensions": { "sh.yuke": { "entry": "./index.ts" } }
-}
