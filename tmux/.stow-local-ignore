@@ -1,0 +1,19 @@
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+# The tmux plugin manager owns installed plugins and their caches.
+^/\.config/tmux/plugins$
